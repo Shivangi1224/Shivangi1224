@@ -1,0 +1,87 @@
+name: Update Code Territory
+
+on:
+
+  # Run whenever you push to the profile repository
+  push:
+    branches:
+      - main
+
+  # Run automatically every day
+  schedule:
+    - cron: "0 18 * * *"
+
+  # Allows you to manually run it
+  workflow_dispatch:
+
+
+permissions:
+  contents: write
+
+
+jobs:
+
+  update-territory:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # ------------------------------------------------------
+      # Checkout repository
+      # ------------------------------------------------------
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+
+      # ------------------------------------------------------
+      # Setup Python
+      # ------------------------------------------------------
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+
+        with:
+          python-version: "3.x"
+
+
+      # ------------------------------------------------------
+      # Install dependencies
+      # ------------------------------------------------------
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+
+      # ------------------------------------------------------
+      # Generate SVG
+      # ------------------------------------------------------
+
+      - name: Generate language territory
+        env:
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+
+        run: |
+          python scripts/generate-territory.py
+
+
+      # ------------------------------------------------------
+      # Commit changes
+      # ------------------------------------------------------
+
+      - name: Commit updated SVG
+        run: |
+
+          git config user.name "github-actions[bot]"
+
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add assets/voronoi-territory.svg
+
+          git diff --cached --quiet || \
+            git commit -m "chore: update code territory"
+
+          git push
