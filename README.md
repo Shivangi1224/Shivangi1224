@@ -121,6 +121,16 @@ Passionate about problem-solving and building apps. Currently exploring the tech
 ![](https://github-readme-stats.shion.dev/api/top-langs/?username=Shivangi1224&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=false&layout=compact)
 </div>
 
+## 🗺️ My Code Territory
+
+<p align="center">
+  <img
+    src="./assets/voronoi-territory.svg"
+    alt="Dynamic GitHub language territory"
+    width="100%"
+  />
+</p>
+
 <br/>
 
 <div align="center">
