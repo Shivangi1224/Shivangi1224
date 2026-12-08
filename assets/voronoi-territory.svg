@@ -1,371 +1,131 @@
 <svg xmlns="http://www.w3.org/2000/svg"
-width="1200"
-height="420"
-viewBox="0 0 1200 420"
+width="960" height="460"
+viewBox="0 0 960 460"
 role="img"
-aria-label="Dynamic weighted Voronoi programming language territory for Shivangi1224">
+aria-label="Programming language territory for Shivangi1224: Dart 81.9%, Python 10.1%, HTML 7.7%, plus 1 smaller language (0.2%)">
 
-<title>Voronoi Territory — Shivangi1224</title>
+<title>Code Territory - Shivangi1224</title>
 
 <desc>
-A mathematically generated weighted power diagram.
-Each language territory is sized according to its share
-of code across the analyzed GitHub repositories.
+A weighted Voronoi (power) diagram. Each language territory has an area
+proportional to its share of code, measured in bytes, across the analyzed
+GitHub repositories. Dart 81.9%, Python 10.1%, HTML 7.7%, plus 1 smaller language (0.2%).
 </desc>
 
-<rect width="1200" height="420" fill="#0b0f16"/>
+<defs>
+<clipPath id="map-clip">
+<rect x="32" y="72" width="612"
+height="320" rx="8"/>
+</clipPath>
+</defs>
 
-<text x="72" y="60"
-font-family="system-ui, sans-serif"
-font-size="25"
-font-weight="700"
-fill="#e8ecff">Territory</text>
+<rect x="0.5" y="0.5" width="959" height="459"
+rx="14" fill="#0b0f16" stroke="#1e2637"/>
 
-<text x="72" y="82"
-font-family="ui-monospace, monospace"
-font-size="10"
-fill="#7c86b8"
-letter-spacing="4">
-WHAT SHIVANGI1224 ACTUALLY WRITES · AREA = SHARE
-</text>
+<text x="32" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12"
+fill="#7c86b8" letter-spacing="3">WHAT SHIVANGI1224 ACTUALLY WRITES</text>
 
-<g>
+<g clip-path="url(#map-clip)">
 
 
-<path
-d="M 228.93 333.42 L 168.88 187.17 L 252.48 124.76 L 726.00 130.01 L 772.00 175.00 L 772.00 334.64 Z"
-fill="#00B4AB"
-fill-opacity="0.85"
-stroke="#0b0f16"
-stroke-width="2"
-stroke-linejoin="round"/>
+<path d="M 32.00 72.00 L 526.37 72.00 L 554.76 267.56 L 495.28 392.00 L 32.00 392.00 Z"
+fill="#02938d"
+stroke="#0b0f16" stroke-width="2" stroke-linejoin="round">
+<title>Dart: 81.9% (146,114 bytes)</title>
+</path>
 
 
-<text x="483.34" y="231.21"
-text-anchor="middle"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="12"
-font-weight="700"
-fill="#f4f7ff">
-Dart
-</text>
-
-<text x="483.34" y="248.21"
-text-anchor="middle"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="11"
-fill="#f4f7ff"
-opacity="0.75">
-63.1%
-</text>
+<path d="M 554.76 267.56 L 526.37 72.00 L 644.00 72.00 L 644.00 260.59 Z"
+fill="#2d5e88"
+stroke="#0b0f16" stroke-width="2" stroke-linejoin="round">
+<title>Python: 10.1% (18,097 bytes)</title>
+</path>
 
 
-<path
-d="M 72.00 343.51 L 72.00 201.95 L 168.88 187.17 L 228.93 333.42 L 190.61 355.38 Z"
-fill="#f34b7d"
-fill-opacity="0.85"
-stroke="#0b0f16"
-stroke-width="2"
-stroke-linejoin="round"/>
+<path d="M 554.76 267.56 L 644.00 260.59 L 644.00 392.00 L 495.28 392.00 Z"
+fill="#b84023"
+stroke="#0b0f16" stroke-width="2" stroke-linejoin="round">
+<title>HTML: 7.7% (13,735 bytes)</title>
+</path>
 
 
-<text x="139.37" y="277.39"
-text-anchor="middle"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="12"
-font-weight="700"
-fill="#f4f7ff">
-C++
-</text>
-
-<text x="139.37" y="294.39"
-text-anchor="middle"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="11"
-fill="#f4f7ff"
-opacity="0.75">
-10.9%
-</text>
+<text x="284.00" y="225.24" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700"
+fill="#0b0f16">Dart</text>
+<text x="284.00" y="245.24" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.6"
+fill="#0b0f16" fill-opacity="0.85">81.9%</text>
 
 
-<path
-d="M 726.00 130.01 L 252.48 124.76 L 248.82 96.00 L 772.00 96.00 L 772.00 101.38 Z"
-fill="#7e7eff"
-fill-opacity="0.85"
-stroke="#0b0f16"
-stroke-width="2"
-stroke-linejoin="round"/>
+<text x="592.37" y="159.24" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700"
+fill="#f4f7ff">Python</text>
+<text x="592.37" y="179.24" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.6"
+fill="#f4f7ff" fill-opacity="0.85">10.1%</text>
 
 
-<text x="509.21" y="111.47"
-text-anchor="middle"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="12"
-font-weight="700"
-fill="#f4f7ff">
-CMake
-</text>
-
-<text x="509.21" y="128.47"
-text-anchor="middle"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="11"
-fill="#f4f7ff"
-opacity="0.75">
-8.5%
-</text>
-
-
-<path
-d="M 190.61 355.38 L 228.93 333.42 L 772.00 334.64 L 772.00 360.00 L 192.39 360.00 Z"
-fill="#e34c26"
-fill-opacity="0.85"
-stroke="#0b0f16"
-stroke-width="2"
-stroke-linejoin="round"/>
-
-
-<text x="486.88" y="347.17"
-text-anchor="middle"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="12"
-font-weight="700"
-fill="#f4f7ff">
-HTML
-</text>
-
-<text x="486.88" y="364.17"
-text-anchor="middle"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="11"
-fill="#f4f7ff"
-opacity="0.75">
-7.9%
-</text>
-
-
-<path
-d="M 252.48 124.76 L 168.88 187.17 L 72.00 201.95 L 72.00 96.00 L 248.82 96.00 Z"
-fill="#3572a5"
-fill-opacity="0.85"
-stroke="#0b0f16"
-stroke-width="2"
-stroke-linejoin="round"/>
-
-
-<text x="147.84" y="139.75"
-text-anchor="middle"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="12"
-font-weight="700"
-fill="#f4f7ff">
-Python
-</text>
-
-<text x="147.84" y="156.75"
-text-anchor="middle"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="11"
-fill="#f4f7ff"
-opacity="0.75">
-7.8%
-</text>
-
-
-<path
-d="M 726.00 130.01 L 772.00 101.38 L 772.00 175.00 Z"
-fill="#F05138"
-fill-opacity="0.85"
-stroke="#0b0f16"
-stroke-width="2"
-stroke-linejoin="round"/>
-
-
-<path
-d="M 72.00 343.51 L 190.61 355.38 L 192.39 360.00 L 72.00 360.00 Z"
-fill="#555555"
-fill-opacity="0.85"
-stroke="#0b0f16"
-stroke-width="2"
-stroke-linejoin="round"/>
+<text x="585.28" y="326.83" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700"
+fill="#f4f7ff">HTML</text>
+<text x="585.28" y="346.83" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.6"
+fill="#f4f7ff" fill-opacity="0.85">7.7%</text>
 
 </g>
 
-<text x="836" y="80"
-font-family="ui-monospace, monospace"
-font-size="10"
-fill="#7c86b8"
-letter-spacing="4">BY AREA</text>
+<text x="684" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="12" fill="#7c86b8" letter-spacing="3">BY AREA</text>
 
-<line x1="836" y1="92"
-x2="1128" y2="92"
-stroke="#1e2637"/>
+<line x1="684" y1="94"
+x2="928" y2="94" stroke="#1e2637"/>
 
 
-<rect x="836" y="116"
-width="12" height="12"
-rx="2" fill="#00B4AB"/>
+<rect x="684" y="112" width="14" height="14"
+rx="3" fill="#02938d"/>
 
-<text x="860" y="126"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="12"
-fill="#c8d2e8">Dart</text>
+<text x="710" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="14" fill="#c8d2e8">Dart</text>
 
-<text x="1128" y="126"
-text-anchor="end"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="12"
-fill="#7c86b8">63.1%</text>
+<text x="928" y="124" text-anchor="end"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14"
+fill="#7c86b8">81.9%</text>
 
 
-<rect x="836" y="144"
-width="12" height="12"
-rx="2" fill="#f34b7d"/>
+<rect x="684" y="144" width="14" height="14"
+rx="3" fill="#2d5e88"/>
 
-<text x="860" y="154"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="12"
-fill="#c8d2e8">C++</text>
+<text x="710" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="14" fill="#c8d2e8">Python</text>
 
-<text x="1128" y="154"
-text-anchor="end"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="12"
-fill="#7c86b8">10.9%</text>
+<text x="928" y="156" text-anchor="end"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14"
+fill="#7c86b8">10.1%</text>
 
 
-<rect x="836" y="172"
-width="12" height="12"
-rx="2" fill="#7e7eff"/>
+<rect x="684" y="176" width="14" height="14"
+rx="3" fill="#b84023"/>
 
-<text x="860" y="182"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="12"
-fill="#c8d2e8">CMake</text>
+<text x="710" y="188" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="14" fill="#c8d2e8">HTML</text>
 
-<text x="1128" y="182"
-text-anchor="end"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="12"
-fill="#7c86b8">8.5%</text>
+<text x="928" y="188" text-anchor="end"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14"
+fill="#7c86b8">7.7%</text>
 
 
-<rect x="836" y="200"
-width="12" height="12"
-rx="2" fill="#e34c26"/>
-
-<text x="860" y="210"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="12"
-fill="#c8d2e8">HTML</text>
-
-<text x="1128" y="210"
-text-anchor="end"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="12"
-fill="#7c86b8">7.9%</text>
+<text x="684" y="224" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="12" fill="#7c86b8">+1 more language (0.2%)</text>
 
 
-<rect x="836" y="228"
-width="12" height="12"
-rx="2" fill="#3572a5"/>
+<line x1="32" y1="400"
+x2="928" y2="400" stroke="#1e2637"/>
 
-<text x="860" y="238"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="12"
-fill="#c8d2e8">Python</text>
+<text x="32" y="422" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="11" fill="#7c86b8" letter-spacing="2">POWER DIAGRAM · AREA = SHARE OF BYTES · GENERATED FILES EXCLUDED</text>
 
-<text x="1128" y="238"
-text-anchor="end"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="12"
-fill="#7c86b8">7.8%</text>
-
-
-<rect x="836" y="256"
-width="12" height="12"
-rx="2" fill="#F05138"/>
-
-<text x="860" y="266"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="12"
-fill="#c8d2e8">Swift</text>
-
-<text x="1128" y="266"
-text-anchor="end"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="12"
-fill="#7c86b8">0.9%</text>
-
-
-<rect x="836" y="284"
-width="12" height="12"
-rx="2" fill="#555555"/>
-
-<text x="860" y="294"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="12"
-fill="#c8d2e8">C</text>
-
-<text x="1128" y="294"
-text-anchor="end"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="12"
-fill="#7c86b8">0.6%</text>
-
-
-<rect x="836" y="312"
-width="12" height="12"
-rx="2" fill="#563d7c"/>
-
-<text x="860" y="322"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="12"
-fill="#c8d2e8">CSS</text>
-
-<text x="1128" y="322"
-text-anchor="end"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="12"
-fill="#7c86b8">0.2%</text>
-
-
-<rect x="836" y="340"
-width="12" height="12"
-rx="2" fill="#7e7eff"/>
-
-<text x="860" y="350"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="12"
-fill="#c8d2e8">Other</text>
-
-<text x="1128" y="350"
-text-anchor="end"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="12"
-fill="#7c86b8">0.1%</text>
-
-
-<line x1="72" y1="384"
-x2="1128" y2="384"
-stroke="#1e2637"/>
-
-
-<text x="72" y="404"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="9.5"
-fill="#4d5578"
-letter-spacing="2.5">
-POWER DIAGRAM · WEIGHTS SOLVED SO AREA MATCHES SHARE
-</text>
-
-<text x="1128" y="404"
-text-anchor="end"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="9.5"
-fill="#4d5578"
-letter-spacing="2.5">
-10 REPOSITORIES · 08 DEC 2026
-</text>
+<text x="928" y="422" text-anchor="end"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#7c86b8"
+letter-spacing="2">10 REPOSITORIES · 08 DEC 2026</text>
 
 </svg>
