@@ -1,13 +1,21 @@
+#!/usr/bin/env python3
+"""
+Dynamic GitHub "Code Territory" generator.
 
-import os
-import math
-import random
+Builds assets/voronoi-territory.svg: a weighted Voronoi (power) diagram in
+which every language owns a territory whose AREA equals its share of your code.
+"""
+
 import html
-from pathlib import Path
+import math
+import os
+import posixpath
+import random
 from datetime import datetime, timezone
+from pathlib import Path
 
-import requests
 import numpy as np
+import requests
 from scipy.optimize import least_squares
 
 
@@ -19,21 +27,67 @@ USERNAME = os.getenv("GITHUB_USERNAME", "Shivangi1224")
 
 API_URL = "https://api.github.com"
 
-OUTPUT_FILE = Path("assets/voronoi-territory.svg")
+OUTPUT_FILE = Path(os.getenv("OUTPUT_FILE", "assets/voronoi-territory.svg"))
 
-SVG_WIDTH = 1200
-SVG_HEIGHT = 420
+# Canvas. GitHub's README column is roughly 830-890px wide, so a 960px canvas
+# is shown at about 0.9x and 12-16px text stays readable.
+SVG_WIDTH = 960
+SVG_HEIGHT = 460
 
-# Map boundaries inside the SVG
-MAP_LEFT = 72
-MAP_TOP = 96
-MAP_WIDTH = 700
-MAP_HEIGHT = 264
+MAP_LEFT = 32
+MAP_TOP = 72
+MAP_WIDTH = 612
+MAP_HEIGHT = 320
+MAP_ASPECT = MAP_WIDTH / MAP_HEIGHT  
 
-# Maximum number of displayed languages
-MAX_LANGUAGES = 8
+# Legend column
+LEGEND_LEFT = 684
+LEGEND_RIGHT = SVG_WIDTH - 32
 
-# GitHub language colors
+# Show at most this many languages (the rest is merged into "Other")
+MAX_LANGUAGES = 7
+
+# Languages below this share (percent) are merged into "Other"
+MIN_SHARE = 2.0
+
+# If the merged "Other" is smaller than this (percent) it would only be an
+# invisible speck, so it is not drawn; the legend mentions it in a footnote.
+MIN_OTHER_SHARE = 1.0
+
+# Subtract generated platform code in Flutter projects (set EXCLUDE_GENERATED=0
+# in the workflow to get GitHub's raw numbers back).
+EXCLUDE_GENERATED = os.getenv("EXCLUDE_GENERATED", "1") != "0"
+
+# A directory that contains pubspec.yaml is a Flutter/Dart project root.
+# These folders, directly under that root, are created by `flutter create`.
+FLUTTER_PLATFORM_DIRS = {"android", "ios", "linux", "macos", "windows", "web"}
+
+# Cell fill opacity over the background. Cells AND legend swatches use the
+# resulting blended color, so they always match.
+CELL_OPACITY = 0.80
+
+# Label fitting
+LABEL_SIZES = (16, 14, 12, 11)
+LABEL_PADDING = 5.0      # px of clear space between text and cell edge
+CHAR_WIDTH = 0.62        # em per character, conservative for monospace fonts
+
+# Colors that look too alike are told apart automatically
+MIN_COLOR_DISTANCE = 80
+
+BACKGROUND = "#0b0f16"
+CARD_BORDER = "#1e2637"
+TEXT_COLOR = "#e8ecff"
+LEGEND_NAME_COLOR = "#c8d2e8"
+MUTED_COLOR = "#7c86b8"   # 5.4:1 on BACKGROUND
+INK_LIGHT = "#f4f7ff"
+INK_DARK = "#0b0f16"
+
+MONO = (
+    "ui-monospace, SFMono-Regular, Menlo, Consolas, "
+    "'Liberation Mono', monospace"
+)
+
+# GitHub (Linguist) language colors
 COLORS = {
     "Java": "#b07219",
     "Dart": "#00B4AB",
@@ -54,17 +108,21 @@ COLORS = {
     "Vue": "#41b883",
     "SCSS": "#c6538c",
     "Jupyter Notebook": "#DA5B0B",
-    "Dart": "#00B4AB",
     "PowerShell": "#012456",
     "Batchfile": "#C1F12E",
     "Dockerfile": "#384d54",
     "Makefile": "#427819",
-    "Other": "#7e7eff",
+    "CMake": "#DA3434",
+    "Objective-C": "#438eff",
+    "Objective-C++": "#6866fb",
+    "Groovy": "#4298b8",
+    "Other": "#6e7681",
 }
 
-BACKGROUND = "#0b0f16"
-TEXT_COLOR = "#e8ecff"
-MUTED_COLOR = "#7c86b8"
+FALLBACK_COLORS = [
+    "#E69F00", "#56B4E9", "#009E73", "#CC79A7",
+    "#F0E442", "#D55E00", "#0072B2",
+]
 
 
 # ============================================================
@@ -82,28 +140,16 @@ session.headers.update({
 token = os.getenv("GITHUB_TOKEN")
 
 if token:
-    session.headers.update({
-        "Authorization": f"Bearer {token}"
-    })
+    session.headers.update({"Authorization": f"Bearer {token}"})
 
 
 def github_get(url, params=None):
 
-    response = session.get(
-        url,
-        params=params,
-        timeout=30
-    )
+    response = session.get(url, params=params, timeout=30)
 
     if response.status_code == 403:
-        remaining = response.headers.get(
-            "X-RateLimit-Remaining"
-        )
-
-        if remaining == "0":
-            raise RuntimeError(
-                "GitHub API rate limit exceeded."
-            )
+        if response.headers.get("X-RateLimit-Remaining") == "0":
+            raise RuntimeError("GitHub API rate limit exceeded.")
 
     response.raise_for_status()
 
@@ -113,7 +159,6 @@ def github_get(url, params=None):
 def get_repositories():
 
     repositories = []
-
     page = 1
 
     while True:
@@ -125,7 +170,7 @@ def get_repositories():
                 "page": page,
                 "type": "owner",
                 "sort": "updated",
-            }
+            },
         )
 
         if not data:
@@ -142,6 +187,145 @@ def get_repositories():
 
 
 # ============================================================
+# GENERATED-FILE EXCLUSION (Flutter platform folders)
+# ============================================================
+
+# Which Linguist language(s) a file most likely counted toward, in priority
+# order. ".h" is ambiguous, so it is taken from C++ first, then C, then
+# Objective-C, never going below zero.
+EXTENSION_LANGUAGES = {
+    ".c": ["C"],
+    ".h": ["C++", "C", "Objective-C"],
+    ".hh": ["C++"],
+    ".hpp": ["C++"],
+    ".cc": ["C++"],
+    ".cpp": ["C++"],
+    ".cxx": ["C++"],
+    ".cmake": ["CMake"],
+    ".swift": ["Swift"],
+    ".kt": ["Kotlin"],
+    ".kts": ["Kotlin"],
+    ".java": ["Java"],
+    ".m": ["Objective-C"],
+    ".mm": ["Objective-C++"],
+    ".html": ["HTML"],
+    ".htm": ["HTML"],
+    ".css": ["CSS"],
+    ".js": ["JavaScript"],
+    ".sh": ["Shell"],
+    ".bat": ["Batchfile"],
+    ".ps1": ["PowerShell"],
+    ".rb": ["Ruby"],
+}
+
+FILENAME_LANGUAGES = {
+    "CMakeLists.txt": ["CMake"],
+    "Podfile": ["Ruby"],
+}
+
+
+def generated_file_sizes(owner, name, branch):
+
+    """
+    Return [(path, size_in_bytes)] for files inside Flutter platform folders.
+    Uses one Git Trees API call per repository.
+    """
+
+    tree = github_get(
+        f"{API_URL}/repos/{owner}/{name}/git/trees/{branch}",
+        params={"recursive": "1"},
+    )
+
+    if tree.get("truncated"):
+        print(f"  note: file list of {name} was truncated by GitHub")
+
+    blobs = [
+        (item["path"], item.get("size", 0))
+        for item in tree.get("tree", [])
+        if item.get("type") == "blob"
+    ]
+
+    roots = {
+        posixpath.dirname(path)
+        for path, _ in blobs
+        if posixpath.basename(path) == "pubspec.yaml"
+    }
+
+    if not roots:
+        return []
+
+    matches = []
+
+    for path, size in blobs:
+
+        parts = path.split("/")
+
+        for root in roots:
+
+            prefix = root.split("/") if root else []
+            depth = len(prefix)
+
+            if (
+                parts[:depth] == prefix
+                and len(parts) > depth + 1
+                and parts[depth] in FLUTTER_PLATFORM_DIRS
+            ):
+                matches.append((path, size))
+                break
+
+    return matches
+
+
+def remove_generated_bytes(languages, owner, name, branch):
+
+    """
+    Subtract generated platform files from one repository's language bytes.
+    Returns the number of bytes removed.
+    """
+
+    removed = 0
+
+    files = []
+
+    for path, size in generated_file_sizes(owner, name, branch):
+
+        base = posixpath.basename(path)
+
+        candidates = FILENAME_LANGUAGES.get(base)
+
+        if candidates is None:
+            extension = posixpath.splitext(base)[1].lower()
+            candidates = EXTENSION_LANGUAGES.get(extension, [])
+
+        files.append((candidates, size))
+
+    # Unambiguous files first (.cc, .swift, ...), ambiguous ones (.h) last, so
+    # headers only take what is left over instead of eating .cc bytes.
+    files.sort(key=lambda item: len(item[0]))
+
+    for candidates, size in files:
+
+        remaining = size
+
+        for language in candidates:
+
+            take = min(languages.get(language, 0), remaining)
+
+            if take > 0:
+                languages[language] -= take
+                remaining -= take
+                removed += take
+
+            if remaining <= 0:
+                break
+
+    for language in [k for k, v in languages.items() if v <= 0]:
+        del languages[language]
+
+    return removed
+
+
+# ============================================================
 # COLLECT LANGUAGE STATISTICS
 # ============================================================
 
@@ -150,18 +334,13 @@ def collect_languages():
     repositories = get_repositories()
 
     totals = {}
-
     included_repositories = 0
+    excluded_bytes = 0
 
     for repo in repositories:
 
-        # Exclude forks because their code may belong
-        # to another developer.
-
-        if repo.get("fork"):
-            continue
-
-        if repo.get("disabled"):
+        # Forks mostly contain somebody else's code.
+        if repo.get("fork") or repo.get("disabled"):
             continue
 
         owner = repo["owner"]["login"]
@@ -171,9 +350,28 @@ def collect_languages():
 
         try:
 
-            data = github_get(
-                f"{API_URL}/repos/{owner}/{name}/languages"
+            data = dict(
+                github_get(f"{API_URL}/repos/{owner}/{name}/languages")
             )
+
+            if not data:
+                continue
+
+            if EXCLUDE_GENERATED:
+                try:
+                    removed = remove_generated_bytes(
+                        data,
+                        owner,
+                        name,
+                        repo.get("default_branch", "main"),
+                    )
+                except requests.RequestException as error:
+                    removed = 0
+                    print(f"  could not list files of {name}: {error}")
+
+                if removed:
+                    excluded_bytes += removed
+                    print(f"  excluded {removed:,} bytes of generated code")
 
             if not data:
                 continue
@@ -181,17 +379,11 @@ def collect_languages():
             included_repositories += 1
 
             for language, byte_count in data.items():
-
-                totals[language] = (
-                    totals.get(language, 0)
-                    + byte_count
-                )
+                totals[language] = totals.get(language, 0) + byte_count
 
         except requests.RequestException as error:
 
-            print(
-                f"Could not read {name}: {error}"
-            )
+            print(f"Could not read {name}: {error}")
 
     if not totals:
         raise RuntimeError(
@@ -199,11 +391,122 @@ def collect_languages():
             "Check your username and repository visibility."
         )
 
-    print(
-        f"\nRepositories analyzed: {included_repositories}"
+    print(f"\nRepositories analyzed: {included_repositories}")
+
+    if excluded_bytes:
+        print(f"Generated bytes excluded: {excluded_bytes:,}")
+
+    return totals, included_repositories, excluded_bytes
+
+
+# ============================================================
+# COLORS AND CONTRAST
+# ============================================================
+
+def hex_to_rgb(value):
+
+    value = value.lstrip("#")
+
+    return tuple(int(value[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def rgb_to_hex(rgb):
+
+    return "#{:02x}{:02x}{:02x}".format(*[int(round(v)) for v in rgb])
+
+
+def blend(foreground, background, alpha):
+
+    fg = hex_to_rgb(foreground)
+    bg = hex_to_rgb(background)
+
+    return rgb_to_hex(
+        [alpha * f + (1 - alpha) * b for f, b in zip(fg, bg)]
     )
 
-    return totals, included_repositories
+
+def relative_luminance(value):
+
+    def channel(v):
+        v /= 255.0
+        return v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+
+    r, g, b = (channel(v) for v in hex_to_rgb(value))
+
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def contrast_ratio(a, b):
+
+    la, lb = sorted(
+        (relative_luminance(a), relative_luminance(b)),
+        reverse=True,
+    )
+
+    return (la + 0.05) / (lb + 0.05)
+
+
+def pick_ink(fill):
+
+    """Light or dark text, whichever has the higher WCAG contrast."""
+
+    if contrast_ratio(INK_LIGHT, fill) >= contrast_ratio(INK_DARK, fill):
+        return INK_LIGHT
+
+    return INK_DARK
+
+
+def color_distance(a, b):
+
+    """'Redmean' perceptual distance between two hex colors."""
+
+    r1, g1, b1 = hex_to_rgb(a)
+    r2, g2, b2 = hex_to_rgb(b)
+
+    rm = (r1 + r2) / 2.0
+
+    return math.sqrt(
+        (2 + rm / 256.0) * (r1 - r2) ** 2
+        + 4 * (g1 - g2) ** 2
+        + (2 + (255 - rm) / 256.0) * (b1 - b2) ** 2
+    )
+
+
+def assign_colors(languages):
+
+    """
+    Use GitHub's color for each language, but when two colors are too similar
+    (or a language has none) the SMALLER language gets a distinct fallback.
+    """
+
+    taken = [COLORS["Other"]]
+    spare = list(FALLBACK_COLORS)
+
+    for language in languages:
+
+        if language["name"] == "Other":
+            language["color"] = COLORS["Other"]
+            continue
+
+        color = COLORS.get(language["name"])
+
+        def clashes(candidate):
+            return any(
+                color_distance(candidate, other) < MIN_COLOR_DISTANCE
+                for other in taken
+            )
+
+        if color is None or clashes(color):
+
+            for candidate in spare:
+
+                if not clashes(candidate):
+                    color = candidate
+                    spare.remove(candidate)
+                    break
+
+        language["color"] = color or "#7e7eff"
+        taken.append(language["color"])
 
 
 # ============================================================
@@ -217,45 +520,50 @@ def prepare_languages(raw_data):
     if total_bytes <= 0:
         raise RuntimeError("Total language bytes are zero.")
 
-    sorted_languages = sorted(
+    ordered = sorted(
         raw_data.items(),
         key=lambda item: item[1],
-        reverse=True
+        reverse=True,
     )
 
-    selected = sorted_languages[:MAX_LANGUAGES]
+    kept = []
+    other_bytes = 0
+    other_count = 0
 
-    remaining = sorted_languages[MAX_LANGUAGES:]
+    for index, (name, amount) in enumerate(ordered):
 
-    if remaining:
+        share = amount / total_bytes * 100
 
-        other_bytes = sum(
-            amount for _, amount in remaining
-        )
+        if index < MAX_LANGUAGES and share >= MIN_SHARE:
+            kept.append({"name": name, "bytes": amount})
+        else:
+            other_bytes += amount
+            other_count += 1
 
-        selected.append(
-            ("Other", other_bytes)
-        )
+    other_share = other_bytes / total_bytes * 100
 
-    result = []
+    hidden = None
 
-    for name, amount in selected:
-
-        percentage = (
-            amount / total_bytes
-        ) * 100
-
-        result.append({
-            "name": name,
-            "bytes": amount,
-            "percentage": percentage,
-            "color": COLORS.get(
-                name,
-                "#7e7eff"
-            )
+    if other_share >= MIN_OTHER_SHARE:
+        kept.append({
+            "name": "Other",
+            "bytes": other_bytes,
+            "merged": other_count,
         })
+    elif other_count:
+        hidden = {"count": other_count, "percentage": other_share}
 
-    return result
+    shown_total = sum(item["bytes"] for item in kept)
+
+    for item in kept:
+        # Labels use the true share of everything; geometry uses the share of
+        # what is drawn (identical unless something tiny was left off).
+        item["percentage"] = item["bytes"] / total_bytes * 100
+        item["area_share"] = item["bytes"] / shown_total * 100
+
+    assign_colors(kept)
+
+    return kept, hidden
 
 
 # ============================================================
@@ -270,12 +578,7 @@ def polygon_area(polygon):
     x = polygon[:, 0]
     y = polygon[:, 1]
 
-    return abs(
-        np.sum(
-            x * np.roll(y, -1)
-            - np.roll(x, -1) * y
-        )
-    ) / 2.0
+    return abs(np.sum(x * np.roll(y, -1) - np.roll(x, -1) * y)) / 2.0
 
 
 def polygon_centroid(polygon):
@@ -286,23 +589,15 @@ def polygon_centroid(polygon):
     x = polygon[:, 0]
     y = polygon[:, 1]
 
-    cross = (
-        x * np.roll(y, -1)
-        - np.roll(x, -1) * y
-    )
+    cross = x * np.roll(y, -1) - np.roll(x, -1) * y
 
     signed_area = np.sum(cross) / 2.0
 
     if abs(signed_area) < 1e-12:
         return np.mean(polygon, axis=0)
 
-    cx = np.sum(
-        (x + np.roll(x, -1)) * cross
-    ) / (6.0 * signed_area)
-
-    cy = np.sum(
-        (y + np.roll(y, -1)) * cross
-    ) / (6.0 * signed_area)
+    cx = np.sum((x + np.roll(x, -1)) * cross) / (6.0 * signed_area)
+    cy = np.sum((y + np.roll(y, -1)) * cross) / (6.0 * signed_area)
 
     return np.array([cx, cy])
 
@@ -312,9 +607,7 @@ def clip_polygon(polygon, normal, limit):
     """
     Sutherland-Hodgman clipping.
 
-    Keeps the part of the polygon satisfying:
-
-        dot(normal, point) <= limit
+    Keeps the part of the polygon satisfying dot(normal, point) <= limit.
     """
 
     if len(polygon) == 0:
@@ -323,37 +616,21 @@ def clip_polygon(polygon, normal, limit):
     output = []
 
     previous = polygon[-1]
-
-    previous_value = (
-        np.dot(normal, previous) - limit
-    )
-
+    previous_value = np.dot(normal, previous) - limit
     previous_inside = previous_value <= 1e-10
 
     for current in polygon:
 
-        current_value = (
-            np.dot(normal, current) - limit
-        )
-
+        current_value = np.dot(normal, current) - limit
         current_inside = current_value <= 1e-10
 
         if current_inside != previous_inside:
 
-            denominator = (
-                previous_value - current_value
-            )
+            denominator = previous_value - current_value
 
             if abs(denominator) > 1e-14:
-
                 t = previous_value / denominator
-
-                intersection = (
-                    previous
-                    + t * (current - previous)
-                )
-
-                output.append(intersection)
+                output.append(previous + t * (current - previous))
 
         if current_inside:
             output.append(current)
@@ -369,55 +646,124 @@ def clip_polygon(polygon, normal, limit):
 
 
 # ============================================================
-# CREATE DETERMINISTIC SITE POSITIONS
+# TREEMAP-GUIDED SITE POSITIONS
 # ============================================================
 
-def create_sites(count):
+def squarify(areas, x, y, w, h):
 
     """
-    Distribute the language sites throughout the map.
-
-    These positions determine the natural arrangement
-    of the territories.
+    Classic squarified treemap. `areas` must be sorted in descending order and
+    sum to w * h. Returns one (x, y, w, h) rectangle per area.
     """
+
+    rects = [None] * len(areas)
+
+    i = 0
+
+    while i < len(areas):
+
+        side = min(w, h)
+
+        def worst(indices, total):
+            return max(
+                max(
+                    side * side * areas[k] / (total * total),
+                    (total * total) / (side * side * areas[k]),
+                )
+                for k in indices
+            )
+
+        row = [i]
+        total = areas[i]
+        j = i + 1
+
+        while j < len(areas):
+
+            new_total = total + areas[j]
+
+            if worst(row + [j], new_total) <= worst(row, total):
+                row.append(j)
+                total = new_total
+                j += 1
+            else:
+                break
+
+        if w >= h:
+            # column on the left
+            column_width = total / h
+            yy = y
+
+            for k in row:
+                height = areas[k] / column_width
+                rects[k] = (x, yy, column_width, height)
+                yy += height
+
+            x += column_width
+            w -= column_width
+
+        else:
+            # row at the top
+            row_height = total / w
+            xx = x
+
+            for k in row:
+                width = areas[k] / row_height
+                rects[k] = (xx, y, width, row_height)
+                xx += width
+
+            y += row_height
+            h -= row_height
+
+        i = j
+
+    return rects
+
+
+def create_sites(languages):
+
+    """
+    One site per language, near the middle of its squarified-treemap rectangle
+    plus a small deterministic wobble so the borders slant naturally.
+    Sites live in map units: x in [0, MAP_ASPECT], y in [0, 1].
+    """
+
+    count = len(languages)
 
     if count == 1:
-        return np.array([[0.5, 0.5]])
+        return np.array([[MAP_ASPECT / 2.0, 0.5]])
 
-    random.seed(42)
+    total_area = MAP_ASPECT * 1.0
+
+    areas = [
+        item["area_share"] / 100.0 * total_area
+        for item in languages
+    ]
+
+    order = sorted(range(count), key=lambda k: areas[k], reverse=True)
+
+    rects_sorted = squarify(
+        [areas[k] for k in order],
+        0.0,
+        0.0,
+        MAP_ASPECT,
+        1.0,
+    )
+
+    rects = [None] * count
+
+    for position, k in enumerate(order):
+        rects[k] = rects_sorted[position]
+
+    rng = random.Random(42)
 
     sites = []
 
-    golden_angle = math.pi * (
-        3.0 - math.sqrt(5.0)
-    )
+    for rx, ry, rw, rh in rects:
 
-    for i in range(count):
-
-        radius = 0.40 * math.sqrt(
-            (i + 0.5) / count
-        )
-
-        angle = i * golden_angle + 0.35
-
-        x = (
-            0.5
-            + radius * math.cos(angle)
-        )
-
-        y = (
-            0.5
-            + radius * math.sin(angle)
-        )
-
-        # Slight deterministic variation
-        x += random.uniform(-0.025, 0.025)
-        y += random.uniform(-0.025, 0.025)
-
-        x = np.clip(x, 0.12, 0.88)
-        y = np.clip(y, 0.12, 0.88)
-
-        sites.append([x, y])
+        sites.append([
+            rx + rw / 2.0 + rng.uniform(-0.14, 0.14) * rw,
+            ry + rh / 2.0 + rng.uniform(-0.14, 0.14) * rh,
+        ])
 
     return np.array(sites)
 
@@ -429,20 +775,17 @@ def create_sites(count):
 def create_power_cells(sites, weights):
 
     """
-    Generate genuine weighted Voronoi power cells.
+    Weighted Voronoi (power) cells:
 
-    Each cell consists of all points closer to its
-    own weighted site than to any other weighted site.
-
-    power_i(x) = |x - site_i|^2 - weight_i
+        power_i(x) = |x - site_i|^2 - weight_i
     """
 
     count = len(sites)
 
     boundary = np.array([
         [0.0, 0.0],
-        [1.0, 0.0],
-        [1.0, 1.0],
+        [MAP_ASPECT, 0.0],
+        [MAP_ASPECT, 1.0],
         [0.0, 1.0],
     ])
 
@@ -470,11 +813,7 @@ def create_power_cells(sites, weights):
                 - weights[j]
             )
 
-            polygon = clip_polygon(
-                polygon,
-                normal,
-                limit
-            )
+            polygon = clip_polygon(polygon, normal, limit)
 
             if len(polygon) == 0:
                 break
@@ -484,104 +823,192 @@ def create_power_cells(sites, weights):
     return cells
 
 
-# ============================================================
-# OPTIMIZE WEIGHTS TO MATCH LANGUAGE SHARES
-# ============================================================
-
 def optimize_power_weights(languages):
 
     count = len(languages)
 
     if count == 1:
-        return create_sites(1), np.array([0.0]), [
-            np.array([
-                [0, 0], [1, 0],
-                [1, 1], [0, 1]
-            ], dtype=float)
-        ]
+        sites = create_sites(languages)
+        cell = np.array(
+            [[0, 0], [MAP_ASPECT, 0], [MAP_ASPECT, 1], [0, 1]],
+            dtype=float,
+        )
+        return sites, np.array([0.0]), [cell]
 
-    sites = create_sites(count)
+    sites = create_sites(languages)
+
+    whole = MAP_ASPECT * 1.0
 
     target_areas = np.array([
-        item["percentage"] / 100.0
+        item["area_share"] / 100.0 * whole
         for item in languages
     ])
 
-    # The last weight is fixed at zero to remove
-    # the arbitrary common-weight offset.
+    # The last weight is fixed at zero to remove the arbitrary common offset.
     def build_weights(values):
-
         return np.append(values, 0.0)
 
     def residual(values):
 
-        weights = build_weights(values)
+        cells = create_power_cells(sites, build_weights(values))
 
-        cells = create_power_cells(
-            sites,
-            weights
-        )
+        areas = np.array([polygon_area(cell) for cell in cells])
 
-        areas = np.array([
-            polygon_area(cell)
-            for cell in cells
-        ])
-
-        return areas[:-1] - target_areas[:-1]
+        return (areas[:-1] - target_areas[:-1]) / whole
 
     print("\nOptimizing territory areas...")
 
-    result = least_squares(
-        residual,
-        x0=np.zeros(count - 1),
-        bounds=(-5.0, 5.0),
-        max_nfev=500,
-        ftol=1e-11,
-        xtol=1e-11,
-        gtol=1e-11,
-        diff_step=1e-5,
-    )
+    values = np.zeros(count - 1)
 
-    weights = build_weights(result.x)
+    # Two passes: the second polishes the first.
+    for _ in range(2):
 
-    cells = create_power_cells(
-        sites,
-        weights
-    )
+        result = least_squares(
+            residual,
+            x0=values,
+            bounds=(-10.0, 10.0),
+            max_nfev=600,
+            ftol=1e-13,
+            xtol=1e-13,
+            gtol=1e-13,
+            diff_step=1e-5,
+        )
 
-    actual_areas = np.array([
-        polygon_area(cell)
-        for cell in cells
-    ])
+        values = result.x
+
+    weights = build_weights(values)
+
+    cells = create_power_cells(sites, weights)
+
+    actual_areas = np.array([polygon_area(cell) for cell in cells])
 
     print("\nTerritory verification:")
 
-    for language, area in zip(
-        languages,
-        actual_areas
-    ):
+    for language, area in zip(languages, actual_areas):
 
         print(
             f"{language['name']}: "
-            f"target={language['percentage']:.2f}% "
-            f"actual={area * 100:.2f}%"
+            f"target={language['area_share']:.2f}% "
+            f"actual={area / whole * 100:.2f}%"
         )
 
-    max_error = np.max(
-        np.abs(actual_areas - target_areas)
-    )
+    max_error = np.max(np.abs(actual_areas - target_areas)) / whole
 
     print(
         f"\nMaximum area error: {max_error * 100:.3f} percentage points"
     )
 
-    if max_error > 0.025:
+    if max_error > 0.002:
         print(
-            "WARNING: Some territory areas may not "
-            "match their targets closely."
+            "WARNING: some territory areas differ from their "
+            "targets by more than 0.2 percentage points."
         )
 
     return sites, weights, cells
+
+
+# ============================================================
+# LABEL FITTING
+# ============================================================
+
+def fit_label(polygon_px, name, percent_text):
+
+    """
+    Find the largest label (and the best of two layouts) that fits inside a
+    convex cell, as close to the cell's centroid as possible.
+
+    Returns None when nothing fits; the legend still lists that language.
+    """
+
+    poly = np.asarray(polygon_px, dtype=float)
+
+    if len(poly) < 3:
+        return None
+
+    signed = 0.5 * np.sum(
+        poly[:, 0] * np.roll(poly[:, 1], -1)
+        - np.roll(poly[:, 0], -1) * poly[:, 1]
+    )
+
+    if signed < 0:
+        poly = poly[::-1]
+
+    start = poly
+    edge = np.roll(poly, -1, axis=0) - poly
+    length = np.hypot(edge[:, 0], edge[:, 1])
+
+    keep = length > 1e-9
+
+    start, edge, length = start[keep], edge[keep], length[keep]
+
+    centroid = polygon_centroid(poly)
+
+    min_x, min_y = poly.min(axis=0)
+    max_x, max_y = poly.max(axis=0)
+
+    gx, gy = np.meshgrid(
+        np.arange(min_x, max_x, 3.0),
+        np.arange(min_y, max_y, 3.0),
+    )
+
+    gx = gx.ravel()
+    gy = gy.ravel()
+
+    def clear(px, py):
+
+        ok = np.ones(px.shape, dtype=bool)
+
+        for (ax, ay), (ex, ey), ln in zip(start, edge, length):
+            ok &= (ex * (py - ay) - ey * (px - ax)) / ln >= LABEL_PADDING
+
+        return ok
+
+    for size in LABEL_SIZES:
+
+        char = CHAR_WIDTH * size
+
+        options = (
+            (
+                "stack",
+                max(len(name) * char, len(percent_text) * char * 0.85),
+                2.28 * size,
+            ),
+            (
+                "line",
+                (len(name) + 1 + len(percent_text)) * char,
+                1.0 * size,
+            ),
+        )
+
+        for layout, width, height in options:
+
+            hw = width / 2.0
+            hh = height / 2.0
+
+            ok = (
+                clear(gx - hw, gy - hh)
+                & clear(gx + hw, gy - hh)
+                & clear(gx - hw, gy + hh)
+                & clear(gx + hw, gy + hh)
+            )
+
+            if ok.any():
+
+                distance = (
+                    (gx[ok] - centroid[0]) ** 2
+                    + (gy[ok] - centroid[1]) ** 2
+                )
+
+                k = int(np.argmin(distance))
+
+                return {
+                    "layout": layout,
+                    "size": size,
+                    "x": float(gx[ok][k]),
+                    "y": float(gy[ok][k]),
+                }
+
+    return None
 
 
 # ============================================================
@@ -590,52 +1017,78 @@ def optimize_power_weights(languages):
 
 def svg_point(point):
 
-    x = MAP_LEFT + point[0] * MAP_WIDTH
-
+    # map units -> SVG pixels (1 map unit of height = MAP_HEIGHT px)
+    x = MAP_LEFT + point[0] * MAP_HEIGHT
     y = MAP_TOP + point[1] * MAP_HEIGHT
 
     return x, y
 
 
-def polygon_to_path(polygon):
+def polygon_to_path(points):
 
-    points = [
-        svg_point(point)
-        for point in polygon
-    ]
-
-    if not points:
+    if len(points) == 0:
         return ""
 
-    path = (
-        f"M {points[0][0]:.2f} "
-        f"{points[0][1]:.2f}"
-    )
+    path = f"M {points[0][0]:.2f} {points[0][1]:.2f}"
 
     for x, y in points[1:]:
-
-        path += (
-            f" L {x:.2f} {y:.2f}"
-        )
+        path += f" L {x:.2f} {y:.2f}"
 
     return path + " Z"
 
 
-def text_color(hex_color):
+def display_color(language):
 
-    color = hex_color.lstrip("#")
+    """
+    The color used for BOTH the cell and its legend swatch. Starts from
+    CELL_OPACITY and sinks a little further into the background for mid-tone
+    colors until label text reaches 4.5:1 contrast.
+    """
 
-    r = int(color[0:2], 16)
-    g = int(color[2:4], 16)
-    b = int(color[4:6], 16)
+    alpha = CELL_OPACITY
+    fill = blend(language["color"], BACKGROUND, alpha)
 
-    luminance = (
-        0.299 * r
-        + 0.587 * g
-        + 0.114 * b
-    )
+    while alpha > 0.4 and max(
+        contrast_ratio(INK_LIGHT, fill),
+        contrast_ratio(INK_DARK, fill),
+    ) < 4.5:
+        alpha -= 0.03
+        fill = blend(language["color"], BACKGROUND, alpha)
 
-    return "#0b0f16" if luminance > 155 else "#f4f7ff"
+    return fill
+
+
+def label_markup(language, fit, ink):
+
+    name = html.escape(language["name"])
+    percent = f"{language['percentage']:.1f}%"
+
+    size = fit["size"]
+    x = fit["x"]
+    y = fit["y"]
+
+    if fit["layout"] == "stack":
+
+        first = y - 0.36 * size
+        second = first + 1.25 * size
+
+        return f'''
+<text x="{x:.2f}" y="{first:.2f}" text-anchor="middle"
+font-family="{MONO}" font-size="{size}" font-weight="700"
+fill="{ink}">{name}</text>
+<text x="{x:.2f}" y="{second:.2f}" text-anchor="middle"
+font-family="{MONO}" font-size="{size * 0.85:.1f}"
+fill="{ink}" fill-opacity="0.85">{percent}</text>
+'''
+
+    baseline = y + 0.28 * size
+
+    return f'''
+<text x="{x:.2f}" y="{baseline:.2f}" text-anchor="middle"
+font-family="{MONO}" font-size="{size}" font-weight="700"
+fill="{ink}">{name} <tspan font-weight="400"
+fill-opacity="0.85">{percent}</tspan></text>
+'''
 
 
 # ============================================================
@@ -645,12 +1098,23 @@ def text_color(hex_color):
 def generate_svg(
     languages,
     cells,
-    repository_count
+    repository_count,
+    excluded_bytes,
+    hidden=None,
 ):
 
-    now = datetime.now(
-        timezone.utc
-    ).strftime("%d %b %Y")
+    now = datetime.now(timezone.utc).strftime("%d %b %Y")
+
+    summary = ", ".join(
+        f"{item['name']} {item['percentage']:.1f}%" for item in languages
+    )
+
+    if hidden:
+        summary += (
+            f", plus {hidden['count']} smaller "
+            f"{'language' if hidden['count'] == 1 else 'languages'} "
+            f"({hidden['percentage']:.1f}%)"
+        )
 
     parts = []
 
@@ -658,176 +1122,139 @@ def generate_svg(
         parts.append(value)
 
     add(f'''<svg xmlns="http://www.w3.org/2000/svg"
-width="{SVG_WIDTH}"
-height="{SVG_HEIGHT}"
+width="{SVG_WIDTH}" height="{SVG_HEIGHT}"
 viewBox="0 0 {SVG_WIDTH} {SVG_HEIGHT}"
 role="img"
-aria-label="Dynamic weighted Voronoi programming language territory for {html.escape(USERNAME)}">
+aria-label="Programming language territory for {html.escape(USERNAME)}: {html.escape(summary)}">
 
-<title>Voronoi Territory — {html.escape(USERNAME)}</title>
+<title>Code Territory - {html.escape(USERNAME)}</title>
 
 <desc>
-A mathematically generated weighted power diagram.
-Each language territory is sized according to its share
-of code across the analyzed GitHub repositories.
+A weighted Voronoi (power) diagram. Each language territory has an area
+proportional to its share of code, measured in bytes, across the analyzed
+GitHub repositories. {html.escape(summary)}.
 </desc>
 
-<rect width="1200" height="420" fill="{BACKGROUND}"/>
+<defs>
+<clipPath id="map-clip">
+<rect x="{MAP_LEFT}" y="{MAP_TOP}" width="{MAP_WIDTH}"
+height="{MAP_HEIGHT}" rx="8"/>
+</clipPath>
+</defs>
 
-<text x="72" y="60"
-font-family="system-ui, sans-serif"
-font-size="25"
-font-weight="700"
-fill="{TEXT_COLOR}">Territory</text>
+<rect x="0.5" y="0.5" width="{SVG_WIDTH - 1}" height="{SVG_HEIGHT - 1}"
+rx="14" fill="{BACKGROUND}" stroke="{CARD_BORDER}"/>
 
-<text x="72" y="82"
-font-family="ui-monospace, monospace"
-font-size="10"
-fill="{MUTED_COLOR}"
-letter-spacing="4">
-WHAT {html.escape(USERNAME.upper())} ACTUALLY WRITES · AREA = SHARE
-</text>
+<text x="{MAP_LEFT}" y="44" font-family="{MONO}" font-size="12"
+fill="{MUTED_COLOR}" letter-spacing="3">WHAT {html.escape(USERNAME.upper())} ACTUALLY WRITES</text>
 
-<g>
+<g clip-path="url(#map-clip)">
 ''')
 
-    # Draw every polygon
-    for language, cell in zip(
-        languages,
-        cells
-    ):
+    labels = []
+
+    for language, cell in zip(languages, cells):
 
         if len(cell) < 3:
             continue
 
-        color = language["color"]
+        points = [svg_point(point) for point in cell]
 
-        path = polygon_to_path(cell)
+        name = html.escape(language["name"])
 
         add(f'''
-<path
-d="{path}"
-fill="{color}"
-fill-opacity="0.85"
-stroke="{BACKGROUND}"
-stroke-width="2"
-stroke-linejoin="round"/>
+<path d="{polygon_to_path(points)}"
+fill="{display_color(language)}"
+stroke="{BACKGROUND}" stroke-width="2" stroke-linejoin="round">
+<title>{name}: {language['percentage']:.1f}% ({language['bytes']:,} bytes)</title>
+</path>
 ''')
 
-        area = polygon_area(cell)
-
-        # Avoid labels that would overlap in tiny cells
-        if area < 0.035:
-            continue
-
-        center = polygon_centroid(cell)
-
-        cx, cy = svg_point(center)
-
-        label = html.escape(language["name"])
-
-        ink = text_color(color)
-
-        font_size = (
-            12 if area > 0.075 else 10
+        fit = fit_label(
+            points,
+            language["name"],
+            f"{language['percentage']:.1f}%",
         )
 
-        add(f'''
-<text x="{cx:.2f}" y="{cy:.2f}"
-text-anchor="middle"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="{font_size}"
-font-weight="700"
-fill="{ink}">
-{label}
-</text>
+        if fit:
+            labels.append(
+                label_markup(
+                    language,
+                    fit,
+                    pick_ink(display_color(language)),
+                )
+            )
 
-<text x="{cx:.2f}" y="{cy + 17:.2f}"
-text-anchor="middle"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="11"
-fill="{ink}"
-opacity="0.75">
-{language["percentage"]:.1f}%
-</text>
-''')
+    for label in labels:
+        add(label)
 
     add("</g>")
 
     # ========================================================
-    # RIGHT SIDE LEGEND
+    # LEGEND
     # ========================================================
 
-    add('''
-<text x="836" y="80"
-font-family="ui-monospace, monospace"
-font-size="10"
-fill="#7c86b8"
-letter-spacing="4">BY AREA</text>
+    add(f'''
+<text x="{LEGEND_LEFT}" y="{MAP_TOP + 8}" font-family="{MONO}"
+font-size="12" fill="{MUTED_COLOR}" letter-spacing="3">BY AREA</text>
 
-<line x1="836" y1="92"
-x2="1128" y2="92"
-stroke="#1e2637"/>
+<line x1="{LEGEND_LEFT}" y1="{MAP_TOP + 22}"
+x2="{LEGEND_RIGHT}" y2="{MAP_TOP + 22}" stroke="{CARD_BORDER}"/>
 ''')
 
-    legend_y = 126
+    legend_y = MAP_TOP + 52
 
     for language in languages:
 
-        name = html.escape(
-            language["name"]
-        )
+        name = html.escape(language["name"])
 
-        color = language["color"]
-
-        percentage = language["percentage"]
+        if language.get("merged", 0) > 1:
+            name += f' ({language["merged"]} langs)'
 
         add(f'''
-<rect x="836" y="{legend_y - 10}"
-width="12" height="12"
-rx="2" fill="{color}"/>
+<rect x="{LEGEND_LEFT}" y="{legend_y - 12}" width="14" height="14"
+rx="3" fill="{display_color(language)}"/>
 
-<text x="860" y="{legend_y}"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="12"
-fill="#c8d2e8">{name}</text>
+<text x="{LEGEND_LEFT + 26}" y="{legend_y}" font-family="{MONO}"
+font-size="14" fill="{LEGEND_NAME_COLOR}">{name}</text>
 
-<text x="1128" y="{legend_y}"
-text-anchor="end"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="12"
-fill="#7c86b8">{percentage:.1f}%</text>
+<text x="{LEGEND_RIGHT}" y="{legend_y}" text-anchor="end"
+font-family="{MONO}" font-size="14"
+fill="{MUTED_COLOR}">{language['percentage']:.1f}%</text>
 ''')
 
-        legend_y += 28
+        legend_y += 32
+
+    if hidden:
+
+        noun = "language" if hidden["count"] == 1 else "languages"
+
+        add(f'''
+<text x="{LEGEND_LEFT}" y="{legend_y + 4}" font-family="{MONO}"
+font-size="12" fill="{MUTED_COLOR}">+{hidden["count"]} more {noun} ({hidden["percentage"]:.1f}%)</text>
+''')
 
     # ========================================================
     # FOOTER
     # ========================================================
 
-    add('''
-<line x1="72" y1="384"
-x2="1128" y2="384"
-stroke="#1e2637"/>
-''')
+    footer_y = MAP_TOP + MAP_HEIGHT + 26
+
+    note = "POWER DIAGRAM · AREA = SHARE OF BYTES"
+
+    if excluded_bytes:
+        note += " · GENERATED FILES EXCLUDED"
 
     add(f'''
-<text x="72" y="404"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="9.5"
-fill="#4d5578"
-letter-spacing="2.5">
-POWER DIAGRAM · WEIGHTS SOLVED SO AREA MATCHES SHARE
-</text>
+<line x1="{MAP_LEFT}" y1="{footer_y - 18}"
+x2="{LEGEND_RIGHT}" y2="{footer_y - 18}" stroke="{CARD_BORDER}"/>
 
-<text x="1128" y="404"
-text-anchor="end"
-font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="9.5"
-fill="#4d5578"
-letter-spacing="2.5">
-{repository_count} REPOSITORIES · {html.escape(now.upper())}
-</text>
+<text x="{MAP_LEFT}" y="{footer_y + 4}" font-family="{MONO}"
+font-size="11" fill="{MUTED_COLOR}" letter-spacing="2">{note}</text>
+
+<text x="{LEGEND_RIGHT}" y="{footer_y + 4}" text-anchor="end"
+font-family="{MONO}" font-size="11" fill="{MUTED_COLOR}"
+letter-spacing="2">{repository_count} REPOSITORIES · {html.escape(now.upper())}</text>
 
 </svg>
 ''')
@@ -845,56 +1272,43 @@ def main():
     print("DYNAMIC GITHUB VORONOI TERRITORY")
     print("=" * 55)
 
-    print(
-        f"\nFetching repositories for @{USERNAME}"
-    )
+    print(f"\nFetching repositories for @{USERNAME}")
 
-    raw_data, repository_count = collect_languages()
+    raw_data, repository_count, excluded_bytes = collect_languages()
 
     print("\nLanguage statistics:")
 
     for name, amount in sorted(
-        raw_data.items(),
-        key=lambda item: item[1],
-        reverse=True
+        raw_data.items(), key=lambda item: item[1], reverse=True
     ):
+        print(f"{name}: {amount:,} bytes")
 
-        print(
-            f"{name}: {amount:,} bytes"
-        )
-
-    languages = prepare_languages(
-        raw_data
-    )
+    languages, hidden = prepare_languages(raw_data)
 
     print("\nLanguage percentages:")
 
     for language in languages:
+        print(f"{language['name']}: {language['percentage']:.2f}%")
 
+    if hidden:
         print(
-            f"{language['name']}: "
-            f"{language['percentage']:.2f}%"
+            f"Not drawn: {hidden['count']} smaller language(s), "
+            f"{hidden['percentage']:.2f}%"
         )
 
-    sites, weights, cells = optimize_power_weights(
-        languages
-    )
+    sites, weights, cells = optimize_power_weights(languages)
 
     svg = generate_svg(
         languages,
         cells,
-        repository_count
+        repository_count,
+        excluded_bytes,
+        hidden,
     )
 
-    OUTPUT_FILE.parent.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
 
-    OUTPUT_FILE.write_text(
-        svg,
-        encoding="utf-8"
-    )
+    OUTPUT_FILE.write_text(svg, encoding="utf-8")
 
     print("\n" + "=" * 55)
     print("SUCCESS: VORONOI SVG GENERATED")

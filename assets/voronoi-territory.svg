@@ -33,7 +33,7 @@ WHAT SHIVANGI1224 ACTUALLY WRITES · AREA = SHARE
 
 
 <path
-d="M 578.22 324.78 L 322.62 324.21 L 255.23 160.09 L 772.00 165.82 L 772.00 269.08 Z"
+d="M 228.93 333.42 L 168.88 187.17 L 252.48 124.76 L 726.00 130.01 L 772.00 175.00 L 772.00 334.64 Z"
 fill="#00B4AB"
 fill-opacity="0.85"
 stroke="#0b0f16"
@@ -41,7 +41,7 @@ stroke-width="2"
 stroke-linejoin="round"/>
 
 
-<text x="515.65" y="237.15"
+<text x="483.34" y="231.21"
 text-anchor="middle"
 font-family="ui-monospace, Menlo, Consolas, monospace"
 font-size="12"
@@ -50,18 +50,18 @@ fill="#f4f7ff">
 Dart
 </text>
 
-<text x="515.65" y="254.15"
+<text x="483.34" y="248.21"
 text-anchor="middle"
 font-family="ui-monospace, Menlo, Consolas, monospace"
 font-size="11"
 fill="#f4f7ff"
 opacity="0.75">
-39.3%
+63.1%
 </text>
 
 
 <path
-d="M 72.00 96.88 L 121.46 102.48 L 255.23 160.09 L 322.62 324.21 L 260.14 360.00 L 72.00 360.00 Z"
+d="M 72.00 343.51 L 72.00 201.95 L 168.88 187.17 L 228.93 333.42 L 190.61 355.38 Z"
 fill="#f34b7d"
 fill-opacity="0.85"
 stroke="#0b0f16"
@@ -69,7 +69,7 @@ stroke-width="2"
 stroke-linejoin="round"/>
 
 
-<text x="175.29" y="246.20"
+<text x="139.37" y="277.39"
 text-anchor="middle"
 font-family="ui-monospace, Menlo, Consolas, monospace"
 font-size="12"
@@ -78,18 +78,18 @@ fill="#f4f7ff">
 C++
 </text>
 
-<text x="175.29" y="263.20"
+<text x="139.37" y="294.39"
 text-anchor="middle"
 font-family="ui-monospace, Menlo, Consolas, monospace"
 font-size="11"
 fill="#f4f7ff"
 opacity="0.75">
-27.2%
+10.9%
 </text>
 
 
 <path
-d="M 255.23 160.09 L 121.46 102.48 L 143.18 96.00 L 772.00 96.00 L 772.00 165.82 Z"
+d="M 726.00 130.01 L 252.48 124.76 L 248.82 96.00 L 772.00 96.00 L 772.00 101.38 Z"
 fill="#7e7eff"
 fill-opacity="0.85"
 stroke="#0b0f16"
@@ -97,7 +97,7 @@ stroke-width="2"
 stroke-linejoin="round"/>
 
 
-<text x="480.63" y="128.12"
+<text x="509.21" y="111.47"
 text-anchor="middle"
 font-family="ui-monospace, Menlo, Consolas, monospace"
 font-size="12"
@@ -106,18 +106,18 @@ fill="#f4f7ff">
 CMake
 </text>
 
-<text x="480.63" y="145.12"
+<text x="509.21" y="128.47"
 text-anchor="middle"
 font-family="ui-monospace, Menlo, Consolas, monospace"
 font-size="11"
 fill="#f4f7ff"
 opacity="0.75">
-21.2%
+8.5%
 </text>
 
 
 <path
-d="M 322.62 324.21 L 578.22 324.78 L 559.65 360.00 L 260.14 360.00 Z"
+d="M 190.61 355.38 L 228.93 333.42 L 772.00 334.64 L 772.00 360.00 L 192.39 360.00 Z"
 fill="#e34c26"
 fill-opacity="0.85"
 stroke="#0b0f16"
@@ -125,60 +125,69 @@ stroke-width="2"
 stroke-linejoin="round"/>
 
 
-<text x="429.23" y="342.71"
+<text x="486.88" y="347.17"
 text-anchor="middle"
 font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="10"
+font-size="12"
 font-weight="700"
 fill="#f4f7ff">
 HTML
 </text>
 
-<text x="429.23" y="359.71"
+<text x="486.88" y="364.17"
 text-anchor="middle"
 font-family="ui-monospace, Menlo, Consolas, monospace"
 font-size="11"
 fill="#f4f7ff"
 opacity="0.75">
-5.3%
+7.9%
 </text>
 
 
 <path
-d="M 121.46 102.48 L 72.00 96.88 L 72.00 96.00 L 143.18 96.00 Z"
-fill="#A97BFF"
+d="M 252.48 124.76 L 168.88 187.17 L 72.00 201.95 L 72.00 96.00 L 248.82 96.00 Z"
+fill="#3572a5"
 fill-opacity="0.85"
 stroke="#0b0f16"
 stroke-width="2"
 stroke-linejoin="round"/>
 
 
-<path
-d="M 578.22 324.78 L 772.00 269.08 L 772.00 360.00 L 559.65 360.00 Z"
-fill="#7e7eff"
-fill-opacity="0.85"
-stroke="#0b0f16"
-stroke-width="2"
-stroke-linejoin="round"/>
-
-
-<text x="686.32" y="326.99"
+<text x="147.84" y="139.75"
 text-anchor="middle"
 font-family="ui-monospace, Menlo, Consolas, monospace"
-font-size="10"
+font-size="12"
 font-weight="700"
 fill="#f4f7ff">
-Other
+Python
 </text>
 
-<text x="686.32" y="343.99"
+<text x="147.84" y="156.75"
 text-anchor="middle"
 font-family="ui-monospace, Menlo, Consolas, monospace"
 font-size="11"
 fill="#f4f7ff"
 opacity="0.75">
-0.2%
+7.8%
 </text>
+
+
+<path
+d="M 726.00 130.01 L 772.00 101.38 L 772.00 175.00 Z"
+fill="#F05138"
+fill-opacity="0.85"
+stroke="#0b0f16"
+stroke-width="2"
+stroke-linejoin="round"/>
+
+
+<path
+d="M 72.00 343.51 L 190.61 355.38 L 192.39 360.00 L 72.00 360.00 Z"
+fill="#555555"
+fill-opacity="0.85"
+stroke="#0b0f16"
+stroke-width="2"
+stroke-linejoin="round"/>
 
 </g>
 
@@ -206,7 +215,7 @@ fill="#c8d2e8">Dart</text>
 text-anchor="end"
 font-family="ui-monospace, Menlo, Consolas, monospace"
 font-size="12"
-fill="#7c86b8">39.3%</text>
+fill="#7c86b8">63.1%</text>
 
 
 <rect x="836" y="144"
@@ -222,7 +231,7 @@ fill="#c8d2e8">C++</text>
 text-anchor="end"
 font-family="ui-monospace, Menlo, Consolas, monospace"
 font-size="12"
-fill="#7c86b8">27.2%</text>
+fill="#7c86b8">10.9%</text>
 
 
 <rect x="836" y="172"
@@ -238,7 +247,7 @@ fill="#c8d2e8">CMake</text>
 text-anchor="end"
 font-family="ui-monospace, Menlo, Consolas, monospace"
 font-size="12"
-fill="#7c86b8">21.2%</text>
+fill="#7c86b8">8.5%</text>
 
 
 <rect x="836" y="200"
@@ -254,7 +263,7 @@ fill="#c8d2e8">HTML</text>
 text-anchor="end"
 font-family="ui-monospace, Menlo, Consolas, monospace"
 font-size="12"
-fill="#7c86b8">5.3%</text>
+fill="#7c86b8">7.9%</text>
 
 
 <rect x="836" y="228"
@@ -270,7 +279,7 @@ fill="#c8d2e8">Python</text>
 text-anchor="end"
 font-family="ui-monospace, Menlo, Consolas, monospace"
 font-size="12"
-fill="#7c86b8">2.7%</text>
+fill="#7c86b8">7.8%</text>
 
 
 <rect x="836" y="256"
@@ -286,7 +295,7 @@ fill="#c8d2e8">Swift</text>
 text-anchor="end"
 font-family="ui-monospace, Menlo, Consolas, monospace"
 font-size="12"
-fill="#7c86b8">2.3%</text>
+fill="#7c86b8">0.9%</text>
 
 
 <rect x="836" y="284"
@@ -302,23 +311,23 @@ fill="#c8d2e8">C</text>
 text-anchor="end"
 font-family="ui-monospace, Menlo, Consolas, monospace"
 font-size="12"
-fill="#7c86b8">1.6%</text>
+fill="#7c86b8">0.6%</text>
 
 
 <rect x="836" y="312"
 width="12" height="12"
-rx="2" fill="#A97BFF"/>
+rx="2" fill="#563d7c"/>
 
 <text x="860" y="322"
 font-family="ui-monospace, Menlo, Consolas, monospace"
 font-size="12"
-fill="#c8d2e8">Kotlin</text>
+fill="#c8d2e8">CSS</text>
 
 <text x="1128" y="322"
 text-anchor="end"
 font-family="ui-monospace, Menlo, Consolas, monospace"
 font-size="12"
-fill="#7c86b8">0.1%</text>
+fill="#7c86b8">0.2%</text>
 
 
 <rect x="836" y="340"
@@ -334,7 +343,7 @@ fill="#c8d2e8">Other</text>
 text-anchor="end"
 font-family="ui-monospace, Menlo, Consolas, monospace"
 font-size="12"
-fill="#7c86b8">0.2%</text>
+fill="#7c86b8">0.1%</text>
 
 
 <line x1="72" y1="384"
@@ -356,7 +365,7 @@ font-family="ui-monospace, Menlo, Consolas, monospace"
 font-size="9.5"
 fill="#4d5578"
 letter-spacing="2.5">
-10 REPOSITORIES · 07 DEC 2026
+10 REPOSITORIES · 08 DEC 2026
 </text>
 
 </svg>
