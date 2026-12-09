@@ -1,5 +1,5 @@
 
-name: Update Code Territory
+name: Update Profile Cards
 
 on:
   push:
@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 jobs:
-  update-territory:
+  update-cards:
     runs-on: ubuntu-latest
 
     steps:
@@ -41,15 +41,25 @@ jobs:
         run: |
           python scripts/generate-territory.py
 
-      - name: Commit updated SVG
+      - name: Generate activity card
+        # If this step ever fails, the territory card is still updated.
+        continue-on-error: true
+        env:
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/generate-activity.py
+
+      - name: Commit updated SVGs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           git add assets/voronoi-territory.svg
+          git add assets/activity.svg 2>/dev/null || true
 
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update Voronoi code territory"
+            git commit -m "chore: update profile cards"
             git push
           else
             echo "No SVG changes detected."
