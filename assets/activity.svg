@@ -1,0 +1,362 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+width="960" height="472"
+viewBox="0 0 960 472"
+role="img"
+aria-label="GitHub activity for Shivangi1224: 101 contributions, current streak 3 days, longest streak 4 days, 26 active days">
+
+<title>GitHub activity - Shivangi1224</title>
+
+<desc>101 contributions, current streak 3 days, longest streak 4 days, 26 active days. Contributions per month for the last twelve months
+and per weekday are charted below.</desc>
+
+<defs>
+<linearGradient id="num-grad" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#00B4AB"/>
+<stop offset="1" stop-color="#58A6FF"/>
+</linearGradient>
+<linearGradient id="bar-hot" x1="0" y1="1" x2="0" y2="0">
+<stop offset="0" stop-color="#00B4AB"/>
+<stop offset="1" stop-color="#58A6FF"/>
+</linearGradient>
+</defs>
+
+<style>
+.bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: grow 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@keyframes grow { from { transform: scaleY(0); } }
+.ring {
+  animation: ring 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s backwards;
+}
+@keyframes ring { from { stroke-dashoffset: 314.16; } }
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 2.6s ease-in-out infinite;
+}
+@keyframes flicker {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.07, 1.12); opacity: 0.85; }
+}
+.fade { animation: fade 0.7s ease-out backwards; }
+@keyframes fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .bar, .ring, .flame, .fade { animation: none; }
+}
+</style>
+
+<rect x="0.5" y="0.5" width="959" height="471"
+rx="14" fill="#0b0f16" stroke="#1e2637"/>
+
+<text x="32" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12"
+fill="#7c86b8" letter-spacing="3">SHIVANGI1224 · ACTIVITY LOG</text>
+
+
+<circle cx="162" cy="136" r="50" fill="none"
+stroke="#1a2233" stroke-width="8"/>
+
+
+<circle class="ring" cx="162" cy="136" r="50" fill="none"
+stroke="url(#num-grad)" stroke-width="8" stroke-linecap="round"
+stroke-dasharray="314.16" stroke-dashoffset="78.54"
+transform="rotate(-90 162 136)"/>
+
+
+<circle cx="162" cy="86" r="17" fill="#0b0f16"/>
+<g transform="translate(150 73)">
+<path class="flame" d="M12 1.5 C12.6 5.6 18 8 18 14.2 A6 6 0 0 1 6 14.2 C6 11.4 7.7 9.9 8.9 8.4 C9.3 10.1 10.2 10.9 11 11.2 C10.6 7.4 10.7 4.4 12 1.5 Z" fill="#58A6FF"/>
+</g>
+
+
+<text x="162" y="152" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="46" font-weight="700"
+fill="#e8ecff">3</text>
+
+<text x="162" y="220" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#7c86b8"
+letter-spacing="3">CURRENT STREAK</text>
+
+
+<text x="162" y="239" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#c8d2e8">last active Dec 9</text>
+
+
+<line x1="292" y1="96" x2="292" y2="226" stroke="#1e2637"/>
+
+<text class="fade" style="animation-delay:150ms"
+x="316" y="144" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="48"
+font-weight="700" fill="url(#num-grad)">101</text>
+
+<text x="316" y="176" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12"
+fill="#7c86b8" letter-spacing="3">CONTRIBUTIONS</text>
+
+<text x="316" y="198" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13"
+fill="#c8d2e8">since Jan 15</text>
+
+
+<line x1="497" y1="96" x2="497" y2="226" stroke="#1e2637"/>
+
+<text class="fade" style="animation-delay:270ms"
+x="521" y="144" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="48"
+font-weight="700" fill="url(#num-grad)">4</text>
+
+<text x="521" y="176" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12"
+fill="#7c86b8" letter-spacing="3">LONGEST STREAK</text>
+
+<text x="521" y="198" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13"
+fill="#c8d2e8">Mar 13 – Mar 16</text>
+
+
+<line x1="702" y1="96" x2="702" y2="226" stroke="#1e2637"/>
+
+<text class="fade" style="animation-delay:390ms"
+x="726" y="144" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="48"
+font-weight="700" fill="url(#num-grad)">26</text>
+
+<text x="726" y="176" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12"
+fill="#7c86b8" letter-spacing="3">ACTIVE DAYS</text>
+
+<text x="726" y="198" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13"
+fill="#c8d2e8">8% of 329 days</text>
+
+
+<line x1="32" y1="250" x2="928" y2="250"
+stroke="#1e2637"/>
+
+<text x="32" y="286" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="12" fill="#7c86b8" letter-spacing="3">MONTH BY MONTH</text>
+<text x="32" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="13" fill="#c8d2e8">best month: Mar · 22</text>
+
+<text x="676" y="286" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="12" fill="#7c86b8" letter-spacing="3">WEEKLY RHYTHM</text>
+<text x="676" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="13" fill="#c8d2e8">busiest on Sundays</text>
+
+<line x1="648" y1="272" x2="648"
+y2="424" stroke="#1e2637"/>
+
+
+<rect class="bar" style="animation-delay:0ms"
+x="43.5" y="393.0" width="26" height="3.0"
+rx="4" fill="#0d6e6c"><title>JAN: 1</title></rect>
+<text class="fade" style="animation-delay:300ms"
+x="56.5" y="387.0" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+font-weight="400">1</text>
+<text x="56.5" y="416" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+letter-spacing="1">JAN</text>
+<rect class="bar" style="animation-delay:60ms"
+x="92.5" y="393.0" width="26" height="3.0"
+rx="4" fill="#1a2233"><title>FEB: 0</title></rect>
+<text x="105.5" y="416" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+letter-spacing="1">FEB</text>
+<rect class="bar" style="animation-delay:120ms"
+x="141.5" y="334.0" width="26" height="62.0"
+rx="4" fill="url(#bar-hot)"><title>MAR: 22</title></rect>
+<text class="fade" style="animation-delay:420ms"
+x="154.5" y="328.0" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#e8ecff"
+font-weight="700">22</text>
+<text x="154.5" y="416" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#e8ecff"
+letter-spacing="1">MAR</text>
+<rect class="bar" style="animation-delay:180ms"
+x="190.5" y="393.0" width="26" height="3.0"
+rx="4" fill="#1a2233"><title>APR: 0</title></rect>
+<text x="203.5" y="416" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+letter-spacing="1">APR</text>
+<rect class="bar" style="animation-delay:240ms"
+x="239.5" y="393.0" width="26" height="3.0"
+rx="4" fill="#1a2233"><title>MAY: 0</title></rect>
+<text x="252.5" y="416" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+letter-spacing="1">MAY</text>
+<rect class="bar" style="animation-delay:300ms"
+x="288.5" y="393.0" width="26" height="3.0"
+rx="4" fill="#1a2233"><title>JUN: 0</title></rect>
+<text x="301.5" y="416" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+letter-spacing="1">JUN</text>
+<rect class="bar" style="animation-delay:360ms"
+x="337.5" y="350.9" width="26" height="45.1"
+rx="4" fill="#0d6e6c"><title>JUL: 16</title></rect>
+<text class="fade" style="animation-delay:660ms"
+x="350.5" y="344.9" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+font-weight="400">16</text>
+<text x="350.5" y="416" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+letter-spacing="1">JUL</text>
+<rect class="bar" style="animation-delay:420ms"
+x="386.5" y="345.3" width="26" height="50.7"
+rx="4" fill="#0d6e6c"><title>AUG: 18</title></rect>
+<text class="fade" style="animation-delay:720ms"
+x="399.5" y="339.3" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+font-weight="400">18</text>
+<text x="399.5" y="416" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+letter-spacing="1">AUG</text>
+<rect class="bar" style="animation-delay:480ms"
+x="435.5" y="339.6" width="26" height="56.4"
+rx="4" fill="#0d6e6c"><title>SEP: 20</title></rect>
+<text class="fade" style="animation-delay:780ms"
+x="448.5" y="333.6" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+font-weight="400">20</text>
+<text x="448.5" y="416" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+letter-spacing="1">SEP</text>
+<rect class="bar" style="animation-delay:540ms"
+x="484.5" y="359.4" width="26" height="36.6"
+rx="4" fill="#0d6e6c"><title>OCT: 13</title></rect>
+<text class="fade" style="animation-delay:840ms"
+x="497.5" y="353.4" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+font-weight="400">13</text>
+<text x="497.5" y="416" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+letter-spacing="1">OCT</text>
+<rect class="bar" style="animation-delay:600ms"
+x="533.5" y="390.4" width="26" height="5.6"
+rx="4" fill="#0d6e6c"><title>NOV: 2</title></rect>
+<text class="fade" style="animation-delay:900ms"
+x="546.5" y="384.4" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+font-weight="400">2</text>
+<text x="546.5" y="416" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+letter-spacing="1">NOV</text>
+<rect class="bar" style="animation-delay:660ms"
+x="582.5" y="370.6" width="26" height="25.4"
+rx="4" fill="#0d6e6c"><title>DEC: 9</title></rect>
+<text class="fade" style="animation-delay:960ms"
+x="595.5" y="364.6" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+font-weight="400">9</text>
+<text x="595.5" y="416" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+letter-spacing="1">DEC</text>
+
+<rect class="bar" style="animation-delay:0ms"
+x="683.0" y="362.2" width="20" height="33.8"
+rx="4" fill="#0d6e6c"><title>MON: 18</title></rect>
+<text class="fade" style="animation-delay:300ms"
+x="693.0" y="356.2" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+font-weight="400">18</text>
+<text x="693.0" y="416" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+letter-spacing="1">MON</text>
+<rect class="bar" style="animation-delay:70ms"
+x="717.0" y="379.1" width="20" height="16.9"
+rx="4" fill="#0d6e6c"><title>TUE: 9</title></rect>
+<text class="fade" style="animation-delay:370ms"
+x="727.0" y="373.1" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+font-weight="400">9</text>
+<text x="727.0" y="416" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+letter-spacing="1">TUE</text>
+<rect class="bar" style="animation-delay:140ms"
+x="751.0" y="364.1" width="20" height="31.9"
+rx="4" fill="#0d6e6c"><title>WED: 17</title></rect>
+<text class="fade" style="animation-delay:440ms"
+x="761.0" y="358.1" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+font-weight="400">17</text>
+<text x="761.0" y="416" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+letter-spacing="1">WED</text>
+<rect class="bar" style="animation-delay:210ms"
+x="785.0" y="392.2" width="20" height="3.8"
+rx="4" fill="#0d6e6c"><title>THU: 2</title></rect>
+<text class="fade" style="animation-delay:510ms"
+x="795.0" y="386.2" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+font-weight="400">2</text>
+<text x="795.0" y="416" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+letter-spacing="1">THU</text>
+<rect class="bar" style="animation-delay:280ms"
+x="819.0" y="375.3" width="20" height="20.7"
+rx="4" fill="#0d6e6c"><title>FRI: 11</title></rect>
+<text class="fade" style="animation-delay:580ms"
+x="829.0" y="369.3" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+font-weight="400">11</text>
+<text x="829.0" y="416" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+letter-spacing="1">FRI</text>
+<rect class="bar" style="animation-delay:350ms"
+x="853.0" y="375.3" width="20" height="20.7"
+rx="4" fill="#0d6e6c"><title>SAT: 11</title></rect>
+<text class="fade" style="animation-delay:650ms"
+x="863.0" y="369.3" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+font-weight="400">11</text>
+<text x="863.0" y="416" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8"
+letter-spacing="1">SAT</text>
+<rect class="bar" style="animation-delay:420ms"
+x="887.0" y="334.0" width="20" height="62.0"
+rx="4" fill="url(#bar-hot)"><title>SUN: 33</title></rect>
+<text class="fade" style="animation-delay:720ms"
+x="897.0" y="328.0" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#e8ecff"
+font-weight="700">33</text>
+<text x="897.0" y="416" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#e8ecff"
+letter-spacing="1">SUN</text>
+
+<line x1="32" y1="426" x2="928"
+y2="426" stroke="#1e2637"/>
+
+<text x="32" y="450" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
+fill="#7c86b8" letter-spacing="2"><tspan fill="#e8ecff" font-weight="700">84</tspan> COMMITS  ·  <tspan fill="#e8ecff" font-weight="700">4</tspan> PULL REQUESTS  ·  <tspan fill="#e8ecff" font-weight="700">0</tspan> ISSUES  ·  <tspan fill="#e8ecff" font-weight="700">11</tspan> REPOSITORIES</text>
+
+<text x="928" y="450" text-anchor="end"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#7c86b8"
+letter-spacing="2">LAST 12 MONTHS · UPDATED 09 DEC 2026</text>
+
+</svg>
