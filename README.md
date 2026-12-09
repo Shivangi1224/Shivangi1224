@@ -115,11 +115,13 @@ Passionate about problem-solving and building apps. Currently exploring the tech
 
 ### 📊 GitHub Stats
 
-<div align="center">
- 
-![](https://github-readme-stats.shion.dev/api?username=Shivangi1224&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=false)
-<!-- ![](https://github-readme-stats.shion.dev/api/top-langs/?username=Shivangi1224&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=false&layout=compact) -->
-</div>
+<p align="center">
+  <img
+    src="./assets/activity.svg"
+    alt="GitHub activity: current and longest streak, contributions, monthly and weekly rhythm"
+    width="100%"
+  />
+</p>
 
 ### 🗺️ My Code Territory
 
@@ -130,12 +132,6 @@ Passionate about problem-solving and building apps. Currently exploring the tech
     width="100%"
   />
 </p>
-
-<br/>
-
-<div align="center">
-  <img src="https://streak-stats.demolab.com?user=Shivangi1224&theme=tokyonight&hide_border=true&background=0D1117&stroke=58A6FF&ring=58A6FF&fire=58A6FF&currStreakLabel=58A6FF" alt="GitHub Streak" />
-</div>
 
 ---
 
