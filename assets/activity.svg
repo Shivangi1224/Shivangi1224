@@ -2,11 +2,11 @@
 width="960" height="472"
 viewBox="0 0 960 472"
 role="img"
-aria-label="GitHub activity for Shivangi1224: 102 contributions, current streak 3 days, longest streak 4 days, 26 active days">
+aria-label="GitHub activity for Shivangi1224: 106 contributions, current streak 4 days, longest streak 4 days, 27 active days">
 
 <title>GitHub activity - Shivangi1224</title>
 
-<desc>102 contributions, current streak 3 days, longest streak 4 days, 26 active days. Contributions per month for the last twelve months
+<desc>106 contributions, current streak 4 days, longest streak 4 days, 27 active days. Contributions per month for the last twelve months
 and per weekday are charted below.</desc>
 
 <defs>
@@ -60,7 +60,7 @@ stroke="#1a2233" stroke-width="8"/>
 
 <circle class="ring" cx="162" cy="136" r="50" fill="none"
 stroke="url(#num-grad)" stroke-width="8" stroke-linecap="round"
-stroke-dasharray="314.16" stroke-dashoffset="78.54"
+stroke-dasharray="314.16" stroke-dashoffset="0.00"
 transform="rotate(-90 162 136)"/>
 
 
@@ -72,7 +72,7 @@ transform="rotate(-90 162 136)"/>
 
 <text x="162" y="152" text-anchor="middle"
 font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="46" font-weight="700"
-fill="#e8ecff">3</text>
+fill="#e8ecff">4</text>
 
 <text x="162" y="220" text-anchor="middle"
 font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#7c86b8"
@@ -80,14 +80,14 @@ letter-spacing="3">CURRENT STREAK</text>
 
 
 <text x="162" y="239" text-anchor="middle"
-font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#c8d2e8">last active Dec 9</text>
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#c8d2e8">last active Dec 10</text>
 
 
 <line x1="292" y1="96" x2="292" y2="226" stroke="#1e2637"/>
 
 <text class="fade" style="animation-delay:150ms"
 x="316" y="144" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="48"
-font-weight="700" fill="url(#num-grad)">102</text>
+font-weight="700" fill="url(#num-grad)">106</text>
 
 <text x="316" y="176" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12"
 fill="#7c86b8" letter-spacing="3">CONTRIBUTIONS</text>
@@ -113,13 +113,13 @@ fill="#c8d2e8">Mar 13 – Mar 16</text>
 
 <text class="fade" style="animation-delay:390ms"
 x="726" y="144" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="48"
-font-weight="700" fill="url(#num-grad)">26</text>
+font-weight="700" fill="url(#num-grad)">27</text>
 
 <text x="726" y="176" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12"
 fill="#7c86b8" letter-spacing="3">ACTIVE DAYS</text>
 
 <text x="726" y="198" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13"
-fill="#c8d2e8">8% of 329 days</text>
+fill="#c8d2e8">8% of 330 days</text>
 
 
 <line x1="32" y1="250" x2="928" y2="250"
@@ -252,13 +252,13 @@ font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', m
 fill="#7c86b8"
 letter-spacing="1">NOV</text>
 <rect class="bar" style="animation-delay:660ms"
-x="582.5" y="367.8" width="26" height="28.2"
-rx="4" fill="#0d6e6c"><title>DEC: 10</title></rect>
+x="582.5" y="356.5" width="26" height="39.5"
+rx="4" fill="#0d6e6c"><title>DEC: 14</title></rect>
 <text class="fade" style="animation-delay:960ms"
-x="595.5" y="361.8" text-anchor="middle"
+x="595.5" y="350.5" text-anchor="middle"
 font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
 fill="#7c86b8"
-font-weight="400">10</text>
+font-weight="400">14</text>
 <text x="595.5" y="416" text-anchor="middle"
 font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
 fill="#7c86b8"
@@ -289,25 +289,25 @@ font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', m
 fill="#7c86b8"
 letter-spacing="1">TUE</text>
 <rect class="bar" style="animation-delay:140ms"
-x="751.0" y="362.2" width="20" height="33.8"
-rx="4" fill="#0d6e6c"><title>WED: 18</title></rect>
+x="751.0" y="356.5" width="20" height="39.5"
+rx="4" fill="#0d6e6c"><title>WED: 21</title></rect>
 <text class="fade" style="animation-delay:440ms"
-x="761.0" y="356.2" text-anchor="middle"
+x="761.0" y="350.5" text-anchor="middle"
 font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
 fill="#7c86b8"
-font-weight="400">18</text>
+font-weight="400">21</text>
 <text x="761.0" y="416" text-anchor="middle"
 font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
 fill="#7c86b8"
 letter-spacing="1">WED</text>
 <rect class="bar" style="animation-delay:210ms"
-x="785.0" y="392.2" width="20" height="3.8"
-rx="4" fill="#0d6e6c"><title>THU: 2</title></rect>
+x="785.0" y="390.4" width="20" height="5.6"
+rx="4" fill="#0d6e6c"><title>THU: 3</title></rect>
 <text class="fade" style="animation-delay:510ms"
-x="795.0" y="386.2" text-anchor="middle"
+x="795.0" y="384.4" text-anchor="middle"
 font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
 fill="#7c86b8"
-font-weight="400">2</text>
+font-weight="400">3</text>
 <text x="795.0" y="416" text-anchor="middle"
 font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
 fill="#7c86b8"
@@ -353,10 +353,10 @@ letter-spacing="1">SUN</text>
 y2="426" stroke="#1e2637"/>
 
 <text x="32" y="450" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11"
-fill="#7c86b8" letter-spacing="2"><tspan fill="#e8ecff" font-weight="700">85</tspan> COMMITS  ·  <tspan fill="#e8ecff" font-weight="700">4</tspan> PULL REQUESTS  ·  <tspan fill="#e8ecff" font-weight="700">0</tspan> ISSUES  ·  <tspan fill="#e8ecff" font-weight="700">11</tspan> REPOSITORIES</text>
+fill="#7c86b8" letter-spacing="2"><tspan fill="#e8ecff" font-weight="700">88</tspan> COMMITS  ·  <tspan fill="#e8ecff" font-weight="700">4</tspan> PULL REQUESTS  ·  <tspan fill="#e8ecff" font-weight="700">0</tspan> ISSUES  ·  <tspan fill="#e8ecff" font-weight="700">12</tspan> REPOSITORIES</text>
 
 <text x="928" y="450" text-anchor="end"
 font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#7c86b8"
-letter-spacing="2">LAST 12 MONTHS · UPDATED 09 DEC 2026</text>
+letter-spacing="2">LAST 12 MONTHS · UPDATED 10 DEC 2026</text>
 
 </svg>
