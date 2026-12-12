@@ -2,14 +2,14 @@
 width="960" height="460"
 viewBox="0 0 960 460"
 role="img"
-aria-label="Programming language territory for Shivangi1224: Dart 66.1%, Python 23.4%, HTML 6.2%, Java 4.2%, plus 1 smaller language (0.2%)">
+aria-label="Programming language territory for Shivangi1224: Dart 60.2%, Python 21.3%, HTML 11.9%, Java 6.4%, plus 1 smaller language (0.2%)">
 
 <title>Code Territory - Shivangi1224</title>
 
 <desc>
 A weighted Voronoi (power) diagram. Each language territory has an area
 proportional to its share of code, measured in bytes, across the analyzed
-GitHub repositories. Dart 66.1%, Python 23.4%, HTML 6.2%, Java 4.2%, plus 1 smaller language (0.2%).
+GitHub repositories. Dart 60.2%, Python 21.3%, HTML 11.9%, Java 6.4%, plus 1 smaller language (0.2%).
 </desc>
 
 <defs>
@@ -28,64 +28,64 @@ fill="#7c86b8" letter-spacing="3">WHAT SHIVANGI1224 ACTUALLY WRITES</text>
 <g clip-path="url(#map-clip)">
 
 
-<path d="M 32.00 72.00 L 432.62 72.00 L 452.22 300.50 L 395.87 392.00 L 32.00 392.00 Z"
+<path d="M 32.00 72.00 L 395.46 72.00 L 425.04 254.63 L 353.18 392.00 L 32.00 392.00 Z"
 fill="#02938d"
 stroke="#0b0f16" stroke-width="2" stroke-linejoin="round">
-<title>Dart: 66.1% (146,114 bytes)</title>
+<title>Dart: 60.2% (146,114 bytes)</title>
 </path>
 
 
-<path d="M 558.72 312.31 L 452.22 300.50 L 432.62 72.00 L 644.00 72.00 L 644.00 269.05 Z"
+<path d="M 553.43 266.34 L 425.04 254.63 L 395.46 72.00 L 644.00 72.00 L 644.00 206.19 Z"
 fill="#2d5e88"
 stroke="#0b0f16" stroke-width="2" stroke-linejoin="round">
-<title>Python: 23.4% (51,674 bytes)</title>
+<title>Python: 21.3% (51,674 bytes)</title>
 </path>
 
 
-<path d="M 452.22 300.50 L 558.72 312.31 L 571.12 392.00 L 395.87 392.00 Z"
+<path d="M 425.04 254.63 L 553.43 266.34 L 578.97 392.00 L 353.18 392.00 Z"
 fill="#b84023"
 stroke="#0b0f16" stroke-width="2" stroke-linejoin="round">
-<title>HTML: 6.2% (13,735 bytes)</title>
+<title>HTML: 11.9% (28,973 bytes)</title>
 </path>
 
 
-<path d="M 558.72 312.31 L 644.00 269.05 L 644.00 392.00 L 571.12 392.00 Z"
+<path d="M 553.43 266.34 L 644.00 206.19 L 644.00 392.00 L 578.97 392.00 Z"
 fill="#8f5e18"
 stroke="#0b0f16" stroke-width="2" stroke-linejoin="round">
-<title>Java: 4.2% (9,180 bytes)</title>
+<title>Java: 6.4% (15,461 bytes)</title>
 </path>
 
 
-<text x="236.00" y="225.24" text-anchor="middle"
+<text x="218.00" y="222.24" text-anchor="middle"
 font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700"
 fill="#0b0f16">Dart</text>
-<text x="236.00" y="245.24" text-anchor="middle"
+<text x="218.00" y="242.24" text-anchor="middle"
 font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.6"
-fill="#0b0f16" fill-opacity="0.85">66.1%</text>
+fill="#0b0f16" fill-opacity="0.85">60.2%</text>
 
 
-<text x="540.62" y="177.24" text-anchor="middle"
+<text x="521.46" y="153.24" text-anchor="middle"
 font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700"
 fill="#f4f7ff">Python</text>
-<text x="540.62" y="197.24" text-anchor="middle"
+<text x="521.46" y="173.24" text-anchor="middle"
 font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.6"
-fill="#f4f7ff" fill-opacity="0.85">23.4%</text>
+fill="#f4f7ff" fill-opacity="0.85">21.3%</text>
 
 
-<text x="491.87" y="345.74" text-anchor="middle"
+<text x="476.18" y="326.87" text-anchor="middle"
 font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700"
 fill="#f4f7ff">HTML</text>
-<text x="491.87" y="365.74" text-anchor="middle"
+<text x="476.18" y="346.87" text-anchor="middle"
 font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.6"
-fill="#f4f7ff" fill-opacity="0.85">6.2%</text>
+fill="#f4f7ff" fill-opacity="0.85">11.9%</text>
 
 
-<text x="606.72" y="332.29" text-anchor="middle"
+<text x="607.43" y="302.43" text-anchor="middle"
 font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="16" font-weight="700"
 fill="#f4f7ff">Java</text>
-<text x="606.72" y="352.29" text-anchor="middle"
+<text x="607.43" y="322.43" text-anchor="middle"
 font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.6"
-fill="#f4f7ff" fill-opacity="0.85">4.2%</text>
+fill="#f4f7ff" fill-opacity="0.85">6.4%</text>
 
 </g>
 
@@ -104,7 +104,7 @@ font-size="14" fill="#c8d2e8">Dart</text>
 
 <text x="928" y="124" text-anchor="end"
 font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14"
-fill="#7c86b8">66.1%</text>
+fill="#7c86b8">60.2%</text>
 
 
 <rect x="684" y="144" width="14" height="14"
@@ -115,7 +115,7 @@ font-size="14" fill="#c8d2e8">Python</text>
 
 <text x="928" y="156" text-anchor="end"
 font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14"
-fill="#7c86b8">23.4%</text>
+fill="#7c86b8">21.3%</text>
 
 
 <rect x="684" y="176" width="14" height="14"
@@ -126,7 +126,7 @@ font-size="14" fill="#c8d2e8">HTML</text>
 
 <text x="928" y="188" text-anchor="end"
 font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14"
-fill="#7c86b8">6.2%</text>
+fill="#7c86b8">11.9%</text>
 
 
 <rect x="684" y="208" width="14" height="14"
@@ -137,7 +137,7 @@ font-size="14" fill="#c8d2e8">Java</text>
 
 <text x="928" y="220" text-anchor="end"
 font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14"
-fill="#7c86b8">4.2%</text>
+fill="#7c86b8">6.4%</text>
 
 
 <text x="684" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
@@ -152,6 +152,6 @@ font-size="11" fill="#7c86b8" letter-spacing="2">POWER DIAGRAM · AREA = SHARE O
 
 <text x="928" y="422" text-anchor="end"
 font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#7c86b8"
-letter-spacing="2">11 REPOSITORIES · 11 DEC 2026</text>
+letter-spacing="2">11 REPOSITORIES · 12 DEC 2026</text>
 
 </svg>
