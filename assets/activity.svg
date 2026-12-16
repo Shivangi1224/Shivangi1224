@@ -119,7 +119,7 @@ font-weight="700" fill="url(#num-grad)">34</text>
 fill="#7c86b8" letter-spacing="3">ACTIVE DAYS</text>
 
 <text x="726" y="198" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13"
-fill="#c8d2e8">10% of 335 days</text>
+fill="#c8d2e8">10% of 336 days</text>
 
 
 <line x1="32" y1="250" x2="928" y2="250"
@@ -357,6 +357,6 @@ fill="#7c86b8" letter-spacing="2"><tspan fill="#e8ecff" font-weight="700">107</t
 
 <text x="928" y="450" text-anchor="end"
 font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#7c86b8"
-letter-spacing="2">LAST 12 MONTHS · UPDATED 15 DEC 2026</text>
+letter-spacing="2">LAST 12 MONTHS · UPDATED 16 DEC 2026</text>
 
 </svg>
