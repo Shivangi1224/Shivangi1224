@@ -1,4 +1,3 @@
-
 name: Update Profile Cards
 
 on:
@@ -50,17 +49,15 @@ jobs:
         run: |
           python scripts/generate-activity.py
 
-      - name: Commit updated SVGs
+      - name: Push updated SVGs to cards-output branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add assets/voronoi-territory.svg
-          git add assets/activity.svg 2>/dev/null || true
+          git checkout --orphan cards-output
+          git reset
+          git add -f assets/voronoi-territory.svg
+          git add -f assets/activity.svg 2>/dev/null || true
 
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: update profile cards"
-            git push
-          else
-            echo "No SVG changes detected."
-          fi
+          git commit -m "chore: update profile cards"
+          git push -f origin cards-output
