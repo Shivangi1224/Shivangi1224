@@ -127,7 +127,7 @@ Passionate about problem-solving and building apps. Currently exploring the tech
 
 <p align="center">
   <img
-    src="./assets/voronoi-territory.svg"
+    src="https://raw.githubusercontent.com/Shivangi1224/Shivangi1224/cards-output/assets/voronoi-territory.svg"
     alt="Dynamic GitHub language territory"
     width="100%"
   />
