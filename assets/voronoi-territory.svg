@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+width="960" height="460"
+viewBox="0 0 960 460"
+role="img"
+aria-label="Programming language territory for Shivangi1224: TypeScript 44.0%, Python 36.1%, Dart 11.6%, JavaScript 3.4%, HTML 2.5%, Other 2.4%">
+
+<title>Code Territory - Shivangi1224</title>
+
+<desc>
+A weighted Voronoi (power) diagram. Each language territory has an area
+proportional to its share of code, measured in bytes, across the analyzed
+GitHub repositories. TypeScript 44.0%, Python 36.1%, Dart 11.6%, JavaScript 3.4%, HTML 2.5%, Other 2.4%.
+</desc>
+
+<rect x="0.5" y="0.5" width="959" height="459"
+rx="14" fill="#0b0f16" stroke="#1e2637"/>
+
+<text x="32" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12"
+fill="#7c86b8" letter-spacing="3">WHAT SHIVANGI1224 ACTUALLY WRITES</text>
+
+<g>
+
+
+<path d="M 32.00 179.72 Q 32.00 167.72 44.00 167.52 L 161.34 165.55 Q 173.34 165.34 183.33 172.00 L 322.07 264.49 Q 332.05 271.14 334.08 282.97 L 350.76 380.17 Q 352.79 392.00 340.79 392.00 L 44.00 392.00 Q 32.00 392.00 32.00 380.00 Z"
+fill="#296ab1">
+<title>TypeScript: 44.0% (554,162 bytes)</title>
+</path>
+
+
+<path d="M 504.74 315.96 Q 493.15 319.08 483.75 311.62 L 400.36 245.45 Q 390.96 237.99 391.38 226.00 L 396.39 83.99 Q 396.81 72.00 408.81 72.00 L 632.00 72.00 Q 644.00 72.00 644.00 84.00 L 644.00 266.47 Q 644.00 278.47 632.41 281.59 Z"
+fill="#8d4b93">
+<title>Python: 36.1% (453,902 bytes)</title>
+</path>
+
+
+<path d="M 386.39 225.68 Q 385.97 237.68 375.51 243.57 L 344.90 260.84 Q 334.44 266.73 324.46 260.07 L 187.17 168.55 Q 177.18 161.89 181.80 150.82 L 210.05 83.08 Q 214.67 72.00 226.67 72.00 L 379.81 72.00 Q 391.81 72.00 391.39 83.99 Z"
+fill="#007973">
+<title>Dart: 11.6% (146,114 bytes)</title>
+</path>
+
+
+<path d="M 339.12 282.80 Q 337.10 270.97 347.55 265.08 L 377.73 248.06 Q 388.18 242.17 397.58 249.63 L 480.38 315.33 Q 489.78 322.79 486.97 334.46 L 475.94 380.33 Q 473.13 392.00 461.13 392.00 L 369.86 392.00 Q 357.86 392.00 355.83 380.17 Z"
+fill="#766a00">
+<title>JavaScript: 3.4% (42,772 bytes)</title>
+</path>
+
+
+<path d="M 177.02 149.28 Q 172.40 160.36 160.40 160.56 L 44.00 162.52 Q 32.00 162.72 32.00 150.72 L 32.00 84.00 Q 32.00 72.00 44.00 72.00 L 197.25 72.00 Q 209.25 72.00 204.63 83.08 Z"
+fill="#a64831">
+<title>HTML: 2.5% (31,723 bytes)</title>
+</path>
+
+
+<path d="M 491.86 335.52 Q 494.67 323.85 506.25 320.73 L 632.41 286.76 Q 644.00 283.64 644.00 295.64 L 644.00 380.00 Q 644.00 392.00 632.00 392.00 L 490.27 392.00 Q 478.27 392.00 481.08 380.33 Z"
+fill="#696969">
+<title>Other: 2.4% (29,654 bytes)</title>
+</path>
+
+
+<text x="173.00" y="284.86" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700"
+fill="#f4f7ff">TypeScript</text>
+<text x="173.00" y="307.36" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15.3"
+fill="#f4f7ff" fill-opacity="0.85">44.0%</text>
+
+
+<text x="519.96" y="176.52" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700"
+fill="#f4f7ff">Python</text>
+<text x="519.96" y="199.02" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15.3"
+fill="#f4f7ff" fill-opacity="0.85">36.1%</text>
+
+
+<text x="300.18" y="147.60" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700"
+fill="#f4f7ff">Dart</text>
+<text x="300.18" y="166.35" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.8"
+fill="#f4f7ff" fill-opacity="0.85">11.6%</text>
+
+
+<text x="409.10" y="320.77" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700"
+fill="#f4f7ff">JavaScript</text>
+<text x="409.10" y="339.52" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.8"
+fill="#f4f7ff" fill-opacity="0.85">3.4%</text>
+
+
+<text x="110.00" y="109.32" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700"
+fill="#f4f7ff">HTML</text>
+<text x="110.00" y="125.57" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.0"
+fill="#f4f7ff" fill-opacity="0.85">2.5%</text>
+
+
+<text x="571.27" y="341.96" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" font-weight="700"
+fill="#f4f7ff">Other</text>
+<text x="571.27" y="358.21" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.0"
+fill="#f4f7ff" fill-opacity="0.85">2.4%</text>
+
+</g>
+
+<text x="684" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="12" fill="#7c86b8" letter-spacing="3">SHARE OF CODE</text>
+
+<line x1="684" y1="94"
+x2="928" y2="94" stroke="#1e2637"/>
+
+
+<rect x="684" y="112" width="14" height="14"
+rx="3" fill="#296ab1"/>
+
+<text x="710" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="14" fill="#c8d2e8">TypeScript</text>
+
+<text x="928" y="124" text-anchor="end"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14"
+fill="#7c86b8">44.0%</text>
+
+
+<rect x="684" y="144" width="14" height="14"
+rx="3" fill="#8d4b93"/>
+
+<text x="710" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="14" fill="#c8d2e8">Python</text>
+
+<text x="928" y="156" text-anchor="end"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14"
+fill="#7c86b8">36.1%</text>
+
+
+<rect x="684" y="176" width="14" height="14"
+rx="3" fill="#007973"/>
+
+<text x="710" y="188" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="14" fill="#c8d2e8">Dart</text>
+
+<text x="928" y="188" text-anchor="end"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14"
+fill="#7c86b8">11.6%</text>
+
+
+<rect x="684" y="208" width="14" height="14"
+rx="3" fill="#766a00"/>
+
+<text x="710" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="14" fill="#c8d2e8">JavaScript</text>
+
+<text x="928" y="220" text-anchor="end"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14"
+fill="#7c86b8">3.4%</text>
+
+
+<rect x="684" y="240" width="14" height="14"
+rx="3" fill="#a64831"/>
+
+<text x="710" y="252" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="14" fill="#c8d2e8">HTML</text>
+
+<text x="928" y="252" text-anchor="end"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14"
+fill="#7c86b8">2.5%</text>
+
+
+<rect x="684" y="272" width="14" height="14"
+rx="3" fill="#696969"/>
+
+<text x="710" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="14" fill="#c8d2e8">Other (4 langs)</text>
+
+<text x="928" y="284" text-anchor="end"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14"
+fill="#7c86b8">2.4%</text>
+
+
+<line x1="32" y1="400"
+x2="928" y2="400" stroke="#1e2637"/>
+
+<text x="32" y="422" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="11" fill="#7c86b8" letter-spacing="2">AREA = SQRT(BYTES) · % = TRUE SHARE · GENERATED FILES EXCLUDED</text>
+
+<text x="928" y="422" text-anchor="end"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#7c86b8"
+letter-spacing="2">14 REPOSITORIES · 26 DEC 2026</text>
+
+</svg>
