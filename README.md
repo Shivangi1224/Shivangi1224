@@ -13,9 +13,9 @@ Here are some ideas to get you started:
 - ⚡ Fun fact: ...
 -->
 
-<!-- 
+<!--
 <div align="center">
- 
+
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1e3a8a,50:1e40af,100:2563eb&height=230&section=header&text=Shivangi%20Gupta&fontSize=78&fontColor=ffffff&animation=fadeIn&fontAlignY=48&fontAlign=50" width="100%"/>
 
 </div>
@@ -25,7 +25,7 @@ Here are some ideas to get you started:
 
 <div align="center">
 
-# Hi there, I'm Shivangi Gupta 
+# Hi there, I'm Shivangi Gupta
 
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=25&duration=3200&pause=900&color=58A6FF&center=true&vCenter=true&width=700&lines=Computer+Engineering+Student+at+TSEC;Like+solving+problems+%26+Competitive+Programming;Fascinated+by+building+apps;Currently+exploring+different+domains;Always+curious+%26+growing+%F0%9F%A7%A0" alt="Typing SVG" />
 
@@ -116,21 +116,25 @@ Passionate about problem-solving and building apps. Currently exploring the tech
 ### 📊 GitHub Stats
 
 <p align="center">
-  <img
-    src="./assets/activity.svg"
-    alt="GitHub activity: current and longest streak, contributions, monthly and weekly rhythm"
-    width="100%"
-  />
+  <a href="https://github.com/Shivangi1224/Shivangi1224/blob/cards-output/assets/activity.svg">
+    <img
+      src="https://raw.githubusercontent.com/Shivangi1224/Shivangi1224/cards-output/assets/activity.svg"
+      alt="GitHub activity: current and longest streak, contributions, monthly and weekly rhythm"
+      width="100%"
+    />
+  </a>
 </p>
 
 ### 🗺️ My Code Territory
 
 <p align="center">
-  <img
-    src="https://raw.githubusercontent.com/Shivangi1224/Shivangi1224/cards-output/assets/voronoi-territory.svg"
-    alt="Dynamic GitHub language territory"
-    width="100%"
-  />
+  <a href="https://github.com/Shivangi1224/Shivangi1224/blob/cards-output/assets/voronoi-territory.svg">
+    <img
+      src="https://raw.githubusercontent.com/Shivangi1224/Shivangi1224/cards-output/assets/voronoi-territory.svg"
+      alt="Dynamic GitHub language territory"
+      width="100%"
+    />
+  </a>
 </p>
 
 ---
@@ -147,6 +151,7 @@ Passionate about problem-solving and building apps. Currently exploring the tech
 </p>
 
 ---
+
 ### 🐍 Contribution Snake
 
 <div align="center">
@@ -163,6 +168,6 @@ Passionate about problem-solving and building apps. Currently exploring the tech
 
 ### Thanks for visiting! ✨
 
-*"Learning never stops — every day is a chance to grow."*
+_"Learning never stops — every day is a chance to grow."_
 
 </div>

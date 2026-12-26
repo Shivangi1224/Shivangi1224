@@ -17,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 import requests
-from scipy.optimize import least_squares
+from scipy.optimize import least_squares, minimize
 
 
 # ============================================================
@@ -1001,30 +1001,107 @@ def create_power_cells(sites, weights):
     return cells
 
 
-def solve_power_weights(sites, target_areas, start=None, tolerance=1e-9,
-                        max_nfev=80):
+def _polygon_square_distance(cell, site):
+
+    """Integral of |x - site|^2 over a convex polygon (triangle fan)."""
+
+    total = 0.0
+
+    for k in range(1, len(cell) - 1):
+
+        p0, p1, p2 = cell[0], cell[k], cell[k + 1]
+
+        area = 0.5 * abs(
+            (p1[0] - p0[0]) * (p2[1] - p0[1])
+            - (p2[0] - p0[0]) * (p1[1] - p0[1])
+        )
+
+        centroid = (p0 + p1 + p2) / 3.0
+
+        sides = (
+            np.sum((p0 - p1) ** 2)
+            + np.sum((p1 - p2) ** 2)
+            + np.sum((p2 - p0) ** 2)
+        )
+
+        total += area * (np.sum((centroid - site) ** 2) + sides / 36.0)
+
+    return total
+
+
+def _solve_dual(sites, target_areas, x0, max_iterations=400):
 
     """
-    Find weights whose power cells have the requested areas.
-    Returns (weights, cells, largest_error) with the error in map-area fractions.
+    Maximise the concave "Kantorovich" function whose gradient is
+    (target area - cell area). Unlike fitting the areas directly, an empty
+    tile still has a gradient here (it is pushed to grow), so the solver
+    cannot get stuck with a vanished tile. Returns weights (last one zero).
     """
 
     count = len(sites)
 
+    x0 = np.asarray(x0, dtype=float)
+
+    def negative_dual(values):
+
+        weights = np.append(values, 0.0)
+
+        cells = create_power_cells(sites, weights)
+
+        areas = np.zeros(count)
+
+        value = 0.0
+
+        for i, cell in enumerate(cells):
+
+            if len(cell) < 3:
+                continue
+
+            areas[i] = polygon_area(cell)
+
+            value += _polygon_square_distance(cell, sites[i])
+            value -= weights[i] * areas[i]
+
+        value += float(np.dot(target_areas, weights))
+
+        # we minimise the negative of the dual
+        return -value, (areas - target_areas)[:-1]
+
+    result = minimize(
+        negative_dual,
+        x0[:-1] - x0[-1],
+        jac=True,
+        method="L-BFGS-B",
+        bounds=[(-10.0, 10.0)] * (count - 1),
+        options={"maxiter": max_iterations, "ftol": 1e-16, "gtol": 1e-11},
+    )
+
+    return np.append(result.x, 0.0)
+
+
+def _solve_from(sites, target_areas, x0, tolerance, max_nfev):
+
+    count = len(sites)
+
     whole = MAP_ASPECT * 1.0
+
+    x0 = np.asarray(x0, dtype=float)
 
     # The last weight is fixed at zero to remove the arbitrary common offset.
     def residual(values):
 
         cells = create_power_cells(sites, np.append(values, 0.0))
 
-        areas = np.array([polygon_area(cell) for cell in cells])
+        areas = np.array([
+            polygon_area(cell) if len(cell) >= 3 else 0.0
+            for cell in cells
+        ])
 
         return (areas[:-1] - target_areas[:-1]) / whole
 
     result = least_squares(
         residual,
-        x0=np.zeros(count - 1) if start is None else np.asarray(start)[:-1],
+        x0=x0[:-1] - x0[-1],
         bounds=(-10.0, 10.0),
         max_nfev=max_nfev,
         ftol=tolerance,
@@ -1037,9 +1114,74 @@ def solve_power_weights(sites, target_areas, start=None, tolerance=1e-9,
 
     cells = create_power_cells(sites, weights)
 
-    areas = np.array([polygon_area(cell) for cell in cells])
+    areas = np.array([
+        polygon_area(cell) if len(cell) >= 3 else 0.0
+        for cell in cells
+    ])
 
     return weights, cells, float(np.max(np.abs(areas - target_areas)) / whole)
+
+
+def solve_power_weights(sites, target_areas, start=None, tolerance=1e-9,
+                        max_nfev=80):
+
+    """
+    Find weights whose power cells have the requested areas.
+    Returns (weights, cells, largest_error) with the error in map-area fractions.
+
+    1. Fast path: least squares from the previous answer / from zero weights.
+    2. If that got stuck (typically a tile that vanished and left the solver
+       with nothing to push against), solve the concave dual problem, which
+       cannot get stuck that way, and polish the result with least squares.
+    The best result found is returned.
+    """
+
+    count = len(sites)
+
+    target_areas = np.asarray(target_areas, dtype=float)
+
+    starts = []
+
+    if start is not None:
+        starts.append(np.asarray(start, dtype=float))
+
+    starts.append(np.zeros(count))
+
+    best = None
+
+    def consider(attempt):
+
+        nonlocal best
+
+        if best is None or attempt[2] < best[2]:
+            best = attempt
+
+        return best[2] < 1e-6
+
+    for x0 in starts:
+
+        try:
+            if consider(_solve_from(sites, target_areas, x0, tolerance, max_nfev)):
+                return best
+        except Exception:
+            pass
+
+    # stuck: use the dual, then polish
+    for x0 in starts + [target_areas / math.pi]:
+
+        try:
+            weights = _solve_dual(sites, target_areas, x0)
+
+            if consider(_solve_from(sites, target_areas, weights, tolerance, max_nfev)):
+                return best
+
+        except Exception:
+            pass
+
+    if best is None:
+        raise RuntimeError("the area solver failed for every starting point")
+
+    return best
 
 
 # ============================================================
@@ -1426,26 +1568,38 @@ def ranked_layouts(languages):
     return unique, len(found)
 
 
-def search_layout(languages):
+def blocks_layout(languages):
 
-    """Sites of the arrangement chosen by LAYOUT_VARIANT (0 = prettiest)."""
+    """Plain treemap rectangles with exact areas (nothing can go wrong)."""
 
-    ranked = ranked_layouts(languages)
+    rects = treemap_rects(languages)
 
-    if ranked is None:
-        return None
+    cells = [
+        np.array([[x, y], [x + w, y], [x + w, y + h], [x, y + h]])
+        for x, y, w, h in rects
+    ]
 
-    polished, tried = ranked
+    sites = np.array([[x + w / 2.0, y + h / 2.0] for x, y, w, h in rects])
 
-    index = min(LAYOUT_VARIANT, len(polished) - 1)
+    return sites, np.zeros(len(languages)), cells
 
-    print(
-        f"Layout search: {tried} arrangements tried, "
-        f"using #{index} of {len(polished)} (score {polished[index][0]:.2f}, "
-        f"lower is better; best {polished[0][0]:.2f})"
-    )
 
-    return polished[index][1]
+def cells_are_sound(target_areas, cells, error):
+
+    """Every tile exists, has a real shape, and has about the right area."""
+
+    if error > 0.002:
+        return False
+
+    for target, cell in zip(target_areas, cells):
+
+        if len(cell) < 3:
+            return False
+
+        if polygon_area(cell) < 0.5 * target:
+            return False
+
+    return True
 
 
 def optimize_power_weights(languages):
@@ -1454,21 +1608,9 @@ def optimize_power_weights(languages):
 
     if LAYOUT == "blocks":
 
-        # plain treemap rectangles, exact areas, nothing to optimize
-        rects = treemap_rects(languages)
-
-        cells = [
-            np.array([[x, y], [x + w, y], [x + w, y + h], [x, y + h]])
-            for x, y, w, h in rects
-        ]
-
         print("\nLayout: blocks (squarified treemap)")
 
-        return (
-            np.array([[x + w / 2.0, y + h / 2.0] for x, y, w, h in rects]),
-            np.zeros(count),
-            cells,
-        )
+        return blocks_layout(languages)
 
     if count == 1:
         sites = create_sites(languages)
@@ -1487,46 +1629,71 @@ def optimize_power_weights(languages):
 
     print("\nSearching for a good-looking territory map...")
 
-    sites = search_layout(languages)
+    ranked = ranked_layouts(languages)
 
-    if sites is None:
-        print("No arrangement worked; falling back to a treemap-seeded layout.")
-        sites = create_sites(languages)
+    arrangements = []
 
-    # Final, precise solve for the exact areas (two passes polish the result).
-    weights = None
+    if ranked is not None:
 
-    for _ in range(2):
+        polished, tried = ranked
 
-        weights, cells, error = solve_power_weights(
-            sites,
-            target_areas,
-            start=weights,
-            tolerance=1e-13,
-            max_nfev=600,
-        )
-
-    actual_areas = np.array([polygon_area(cell) for cell in cells])
-
-    print("\nTerritory verification:")
-
-    for language, area in zip(languages, actual_areas):
+        chosen = min(LAYOUT_VARIANT, len(polished) - 1)
 
         print(
-            f"{language['name']}: "
-            f"target={language['area_share']:.2f}% "
-            f"actual={area / whole * 100:.2f}%"
+            f"Layout search: {tried} arrangements tried, "
+            f"using #{chosen} of {len(polished)} "
+            f"(score {polished[chosen][0]:.2f}, lower is better; "
+            f"best {polished[0][0]:.2f})"
         )
 
-    print(f"\nMaximum area error: {error * 100:.3f} percentage points")
+        # the chosen map first, then the others in case it does not solve
+        order = [chosen] + [i for i in range(len(polished)) if i != chosen]
 
-    if error > 0.002:
+        arrangements = [(rank, polished[rank][1]) for rank in order]
+
+    for rank, sites in arrangements:
+
+        # Final, precise solve for the exact areas (two passes polish it).
+        weights = None
+
+        for _ in range(2):
+
+            weights, cells, error = solve_power_weights(
+                sites,
+                target_areas,
+                start=weights,
+                tolerance=1e-13,
+                max_nfev=600,
+            )
+
+        if cells_are_sound(target_areas, cells, error):
+
+            print("\nTerritory verification:")
+
+            for language, cell in zip(languages, cells):
+
+                print(
+                    f"{language['name']}: "
+                    f"target={language['area_share']:.2f}% "
+                    f"actual={polygon_area(cell) / whole * 100:.2f}%"
+                )
+
+            print(f"\nMaximum area error: {error * 100:.3f} percentage points")
+
+            return sites, weights, cells
+
         print(
-            "WARNING: some territory areas differ from their "
-            "targets by more than 0.2 percentage points."
+            f"WARNING: arrangement #{rank} did not solve cleanly "
+            f"(area error {error * 100:.2f} points, or a tile vanished); "
+            "trying the next one."
         )
 
-    return sites, weights, cells
+    print(
+        "WARNING: no territory arrangement solved cleanly; "
+        "drawing the plain treemap instead so the card is never broken."
+    )
+
+    return blocks_layout(languages)
 
 
 # ============================================================
