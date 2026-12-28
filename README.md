@@ -40,6 +40,8 @@ Passionate about problem-solving and building apps. Currently exploring the tech
 
 ---
 
+<a href="https://github.com/Shivangi1224/Shivangi1224/blob/bonsai-output/bonsai-growth.gif"><img align="right" width="300" src="https://raw.githubusercontent.com/Shivangi1224/Shivangi1224/bonsai-output/bonsai-growth.gif" alt="Bonsai grown from my GitHub activity" /></a>
+
 ### 🚀 About Me
 
 - 🎓 Pursuing **Computer Engineering** at Thadomal Shahani Engineering College (TSEC)
@@ -48,55 +50,85 @@ Passionate about problem-solving and building apps. Currently exploring the tech
 - 🔍 Currently exploring various domains to discover the one that’s perfect for me
 - 🌱 Always learning, experimenting, and growing
 
+<br clear="right"/>
+
 ---
 
 ### 🛠️ Tech Stack & Tools
 
-<p align="center">
-  <a href="https://en.wikipedia.org/wiki/C_(programming_language)" target="_blank">
-    <img src="https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white" />
-  </a>
-  <a href="https://www.python.org/" target="_blank">
-    <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  </a>
-  <a href="https://www.java.com/" target="_blank">
-    <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" />
-  </a>
-  <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank">
-    <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
-  </a>
-  <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">
-    <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
-  </a>
-  <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">
-    <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
-  </a>
-  <a href="https://www.markdownguide.org/" target="_blank">
-    <img src="https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://dart.dev/" target="_blank">
-    <img src="https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white" />
-  </a>
-  <a href="https://flutter.dev/" target="_blank">
-    <img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white" />
-  </a>
-  <a href="https://www.canva.com/" target="_blank">
-    <img src="https://img.shields.io/badge/Canva-00C4CC?style=for-the-badge&logo=canva&logoColor=white" />
-  </a>
-  <a href="https://git-scm.com/" target="_blank">
-    <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" />
-  </a>
-  <a href="https://github.com/" target="_blank">
-    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" />
-  </a>
-</p>
+<table align="center">
+  <tr>
+    <td><b>💻 Languages</b></td>
+    <td>
+      <a href="https://www.cprogramming.com/"><img src="https://upload.wikimedia.org/wikipedia/commons/1/18/C_Programming_Language.svg" title="C" alt="C" width="30" height="30"/></a>&nbsp;
+      <a href="https://learn.microsoft.com/en-us/dotnet/csharp/"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" title="C#" alt="C#" width="30" height="30"/></a>&nbsp;
+      <a href="https://www.java.com"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" title="Java" alt="Java" width="30" height="30"/></a>&nbsp;
+      <a href="https://www.python.org"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" title="Python" alt="Python" width="30" height="30"/></a>&nbsp;
+      <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" title="JavaScript" alt="JavaScript" width="30" height="30"/></a>&nbsp;
+      <a href="https://www.typescriptlang.org/"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" title="TypeScript" alt="TypeScript" width="30" height="30"/></a>&nbsp;
+      <a href="https://dart.dev"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg" title="Dart" alt="Dart" width="30" height="30"/></a>&nbsp;
+      <a href="https://www.markdownguide.org/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/markdown/white"/><img src="https://cdn.simpleicons.org/markdown/black" title="Markdown" alt="Markdown" width="30" height="30"/></picture></a>&nbsp;
+    </td>
+  </tr>
+ 
+  <tr>
+    <td><b>🎨 Frontend</b></td>
+    <td>
+      <a href="https://developer.mozilla.org/en-US/docs/Web/HTML"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" title="HTML5" alt="HTML5" width="30" height="30"/></a>&nbsp;
+      <a href="https://developer.mozilla.org/en-US/docs/Web/CSS"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" title="CSS3" alt="CSS3" width="30" height="30"/></a>&nbsp;
+      <a href="https://react.dev/"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" title="React" alt="React" width="30" height="30"/></a>&nbsp;
+    </td>
+  </tr>
+ 
+  <tr>
+    <td><b>📱 Mobile</b></td>
+    <td>
+      <a href="https://developer.android.com"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" title="Android" alt="Android" width="30" height="30"/></a>&nbsp;
+      <a href="https://flutter.dev"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" title="Flutter" alt="Flutter" width="30" height="30"/></a>&nbsp;
+    </td>
+  </tr>
+ 
+  <tr>
+    <td><b>🗄️ Databases</b></td>
+    <td>
+      <a href="https://www.mysql.com/"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" title="MySQL" alt="MySQL" width="30" height="30"/></a>&nbsp;
+      <a href="https://www.postgresql.org"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" title="PostgreSQL" alt="PostgreSQL" width="30" height="30"/></a>&nbsp;
+    </td>
+  </tr>
+ 
+  <tr>
+    <td><b>☁️ BaaS</b></td>
+    <td>
+      <a href="https://firebase.google.com/"><img src="https://www.vectorlogo.zone/logos/firebase/firebase-icon.svg" title="Firebase" alt="Firebase" width="30" height="30"/></a>&nbsp;
+    </td>
+  </tr>
+ 
+  <tr>
+    <td><b>🧰 Tools</b></td>
+    <td>
+      <a href="https://git-scm.com/"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" title="Git" alt="Git" width="30" height="30"/></a>&nbsp;
+      <a href="https://www.figma.com/"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" title="Figma" alt="Figma" width="30" height="30"/></a>&nbsp;
+      <a href="https://github.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/github/white"/><img src="https://cdn.simpleicons.org/github/black" title="GitHub" alt="GitHub" width="30" height="30"/></picture></a>&nbsp;
+      <a href="https://www.canva.com/"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg" title="Canva" alt="Canva" width="30" height="30"/></a>&nbsp;
+    </td>
+  </tr>
+ 
+  <tr>
+    <td><b>🎮 Game Engine</b></td>
+    <td>
+      <a href="https://unity.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/unity/white"/><img src="https://cdn.simpleicons.org/unity/black" title="Unity" alt="Unity" width="30" height="30"/></picture></a>&nbsp;
+    </td>
+  </tr>
+</table>
 
 ---
 
-### 💡 What I Enjoy
+### ✨ Beyond Coding
+
+- ♟️ **Chess**
+- 🏸 **Badminton**
+
+<!-- ### 💡 What I Enjoy
 
 <p align="center">
   <img src="https://img.shields.io/badge/Competitive%20Programming-Problem%20Solving-orange?style=for-the-badge" />
@@ -104,13 +136,7 @@ Passionate about problem-solving and building apps. Currently exploring the tech
   <img src="https://img.shields.io/badge/Exploring%20New%20Domains-Always%20Curious-1abc9c?style=for-the-badge" />
 </p>
 
----
-
-### 🎯 Hobbies
-
-- ♟️ **Chess**
-- 🏸 **Badminton**
-
+--- -->
 ---
 
 ### 📊 GitHub Stats
@@ -142,32 +168,46 @@ Passionate about problem-solving and building apps. Currently exploring the tech
 ### 🌐 Connect with Me
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/shivangi-gupta-0b18153b1" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
-
-  <a href="mailto:shivangi302007@gmail.com">
-    <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" />
-  </a>
+  <a href="https://www.linkedin.com/in/shivangi-gupta-0b18153b1" target="_blank"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
+  <a href="https://mail.google.com/mail/?view=cm&fs=1&to=shivangi302007@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
 </p>
 
 ---
 
-### 🐍 Contribution Snake
+### 👾 Contribution Pac-Man
 
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Shivangi1224/Shivangi1224/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Shivangi1224/Shivangi1224/output/github-contribution-grid-snake.svg" />
-    <img alt="github contribution grid snake animation" src="https://raw.githubusercontent.com/Shivangi1224/Shivangi1224/output/github-contribution-grid-snake.svg" />
-  </picture>
-</div>
+<p align="center">
+  <a href="https://github.com/Shivangi1224/Shivangi1224/blob/pacman-output/pacman-contribution-graph-dark.svg"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Shivangi1224/Shivangi1224/pacman-output/pacman-contribution-graph-dark.svg"/><img src="https://raw.githubusercontent.com/Shivangi1224/Shivangi1224/pacman-output/pacman-contribution-graph.svg" alt="Pac-Man contribution graph" width="100%"/></picture></a>
+</p>
 
 ---
 
 <div align="center">
+<img src="assets/signoff.gif" width="250" alt="sign-off animation" /><br>
+<b>失敗しても、また頑張ればいいゾ！ ✨</b><br>
 
-### Thanks for visiting! ✨
+---
 
-_"Learning never stops — every day is a chance to grow."_
+<details>
+<summary><b>🚨 ⛔ DANGER: DO NOT CLICK ⛔ 🚨</b></summary>
+<code>⚠️ WARNING: You were told not to click. Close this NOW and nobody gets hurt.</code>
+<details>
+<summary><b>I LITERALLY SAID DO NOT CLICK THIS 💣</b></summary>
+<code>🔥 CRITICAL: Curiosity levels rising • Self control not found. Turn back!</code>
+<details>
+<summary><b>💀 LAST WARNING. PRODUCTION IS WATCHING. 💀</b></summary>
+
+```diff
+- FATAL: git push --force origin main
+- Deleting production in 3... 2... 1...
++ Just kidding. Production is safe. 😌
++ Congrats — you have the exact curiosity level I like to work with.
+```
+
+<a href="https://mail.google.com/mail/?view=cm&fs=1&to=shivangi302007@gmail.com"><kbd>💌 You survived. Say hi!</kbd></a>
+
+</details>
+</details>
+</details>
 
 </div>

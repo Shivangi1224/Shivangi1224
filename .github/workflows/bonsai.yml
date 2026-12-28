@@ -1,0 +1,32 @@
+name: bonsai
+
+on:
+  schedule:
+    - cron: "0 3 * * *" # once a day, 03:00 UTC
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  grow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Grow the bonsai without committing to main
+        uses: egorthinks/git-bonsai@v1
+        with:
+          commit: false
+
+      - name: Push the images to the bonsai-output branch
+        uses: crazy-max/ghaction-github-pages@v5
+        with:
+          target_branch: bonsai-output
+          build_dir: output
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
