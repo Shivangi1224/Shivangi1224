@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+width="960" height="460"
+viewBox="0 0 960 460"
+role="img"
+aria-label="Programming language territory for Shivangi1224: C# 50.3%, TypeScript 18.8%, Python 15.4%, ShaderLab 5.9%, Dart 5.0%, Other 4.5%">
+
+<title>Code Territory - Shivangi1224</title>
+
+<desc>
+A weighted Voronoi (power) diagram. Each language territory has an area
+proportional to its share of code, measured in bytes, across the analyzed
+GitHub repositories. C# 50.3%, TypeScript 18.8%, Python 15.4%, ShaderLab 5.9%, Dart 5.0%, Other 4.5%.
+</desc>
+
+<rect x="0.5" y="0.5" width="959" height="459"
+rx="14" fill="#0b0f16" stroke="#1e2637"/>
+
+<text x="32" y="44" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12"
+fill="#7c86b8" letter-spacing="3">WHAT SHIVANGI1224 ACTUALLY WRITES</text>
+
+<g>
+
+
+<path d="M 391.05 226.65 Q 387.88 238.22 378.34 245.51 L 243.13 348.86 Q 233.59 356.15 224.20 348.68 L 161.44 298.78 Q 152.05 291.31 151.09 279.35 L 135.35 83.96 Q 134.39 72.00 146.39 72.00 L 421.42 72.00 Q 433.42 72.00 430.25 83.57 Z"
+fill="#a54a26">
+<title>C#: 50.3% (1,481,864 bytes)</title>
+</path>
+
+
+<path d="M 453.86 265.87 Q 442.68 270.25 432.56 263.81 L 403.08 245.03 Q 392.96 238.58 396.13 227.00 L 435.44 83.57 Q 438.61 72.00 450.61 72.00 L 632.00 72.00 Q 644.00 72.00 644.00 84.00 L 644.00 179.32 Q 644.00 191.32 632.83 195.70 Z"
+fill="#296ab1">
+<title>TypeScript: 18.8% (554,162 bytes)</title>
+</path>
+
+
+<path d="M 439.97 286.15 Q 444.34 274.97 455.51 270.59 L 632.83 201.07 Q 644.00 196.69 644.00 208.69 L 644.00 380.00 Q 644.00 392.00 632.00 392.00 L 410.52 392.00 Q 398.52 392.00 402.89 380.83 Z"
+fill="#687000">
+<title>Python: 15.4% (453,902 bytes)</title>
+</path>
+
+
+<path d="M 145.88 276.96 Q 146.84 288.92 135.55 284.86 L 43.29 251.70 Q 32.00 247.64 32.00 235.64 L 32.00 84.00 Q 32.00 72.00 44.00 72.00 L 117.37 72.00 Q 129.37 72.00 130.33 83.96 Z"
+fill="#8f4a8f">
+<title>ShaderLab: 5.9% (174,145 bytes)</title>
+</path>
+
+
+<path d="M 32.00 264.95 Q 32.00 252.95 43.29 257.01 L 137.12 290.74 Q 148.41 294.80 157.80 302.27 L 221.61 353.00 Q 231.00 360.47 230.36 372.46 L 229.96 380.02 Q 229.33 392.00 217.33 392.00 L 44.00 392.00 Q 32.00 392.00 32.00 380.00 Z"
+fill="#007973">
+<title>Dart: 5.0% (146,114 bytes)</title>
+</path>
+
+
+<path d="M 235.36 372.59 Q 236.00 360.60 245.53 353.32 L 380.66 250.03 Q 390.19 242.74 400.31 249.19 L 429.21 267.60 Q 439.33 274.05 434.96 285.22 L 397.52 380.83 Q 393.15 392.00 381.15 392.00 L 246.34 392.00 Q 234.34 392.00 234.97 380.02 Z"
+fill="#696969">
+<title>Other: 4.5% (133,572 bytes)</title>
+</path>
+
+
+<text x="269.39" y="179.52" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="18" font-weight="700"
+fill="#f4f7ff">C#</text>
+<text x="269.39" y="202.02" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15.3"
+fill="#f4f7ff" fill-opacity="0.85">50.3%</text>
+
+
+<text x="518.96" y="153.60" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700"
+fill="#f4f7ff">TypeScript</text>
+<text x="518.96" y="172.35" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.8"
+fill="#f4f7ff" fill-opacity="0.85">18.8%</text>
+
+
+<text x="542.52" y="311.29" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700"
+fill="#f4f7ff">Python</text>
+<text x="542.52" y="330.04" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.8"
+fill="#f4f7ff" fill-opacity="0.85">15.4%</text>
+
+
+<text x="86.00" y="168.60" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700"
+fill="#f4f7ff">ShaderLab</text>
+<text x="86.00" y="187.35" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.8"
+fill="#f4f7ff" fill-opacity="0.85">5.9%</text>
+
+
+<text x="113.00" y="334.55" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700"
+fill="#f4f7ff">Dart</text>
+<text x="113.00" y="353.30" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.8"
+fill="#f4f7ff" fill-opacity="0.85">5.0%</text>
+
+
+<text x="345.34" y="327.34" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="700"
+fill="#f4f7ff">Other</text>
+<text x="345.34" y="346.09" text-anchor="middle"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12.8"
+fill="#f4f7ff" fill-opacity="0.85">4.5%</text>
+
+</g>
+
+<text x="684" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="12" fill="#7c86b8" letter-spacing="3">SHARE OF CODE</text>
+
+<line x1="684" y1="94"
+x2="928" y2="94" stroke="#1e2637"/>
+
+
+<rect x="684" y="112" width="14" height="14"
+rx="3" fill="#a54a26"/>
+
+<text x="710" y="124" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="14" fill="#c8d2e8">C#</text>
+
+<text x="928" y="124" text-anchor="end"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14"
+fill="#7c86b8">50.3%</text>
+
+
+<rect x="684" y="144" width="14" height="14"
+rx="3" fill="#296ab1"/>
+
+<text x="710" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="14" fill="#c8d2e8">TypeScript</text>
+
+<text x="928" y="156" text-anchor="end"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14"
+fill="#7c86b8">18.8%</text>
+
+
+<rect x="684" y="176" width="14" height="14"
+rx="3" fill="#687000"/>
+
+<text x="710" y="188" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="14" fill="#c8d2e8">Python</text>
+
+<text x="928" y="188" text-anchor="end"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14"
+fill="#7c86b8">15.4%</text>
+
+
+<rect x="684" y="208" width="14" height="14"
+rx="3" fill="#8f4a8f"/>
+
+<text x="710" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="14" fill="#c8d2e8">ShaderLab</text>
+
+<text x="928" y="220" text-anchor="end"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14"
+fill="#7c86b8">5.9%</text>
+
+
+<rect x="684" y="240" width="14" height="14"
+rx="3" fill="#007973"/>
+
+<text x="710" y="252" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="14" fill="#c8d2e8">Dart</text>
+
+<text x="928" y="252" text-anchor="end"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14"
+fill="#7c86b8">5.0%</text>
+
+
+<rect x="684" y="272" width="14" height="14"
+rx="3" fill="#696969"/>
+
+<text x="710" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="14" fill="#c8d2e8">Other (7 langs)</text>
+
+<text x="928" y="284" text-anchor="end"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14"
+fill="#7c86b8">4.5%</text>
+
+
+<line x1="32" y1="400"
+x2="928" y2="400" stroke="#1e2637"/>
+
+<text x="32" y="422" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace"
+font-size="11" fill="#7c86b8" letter-spacing="2">AREA = SQRT(BYTES) · % = TRUE SHARE · GENERATED FILES EXCLUDED</text>
+
+<text x="928" y="422" text-anchor="end"
+font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#7c86b8"
+letter-spacing="2">15 REPOSITORIES · 01 JAN 2027</text>
+
+</svg>
